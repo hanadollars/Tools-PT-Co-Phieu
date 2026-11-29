@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hanadola Stock Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<meta name="description" content="Hanadola Stock Analyzer – phân tích báo cáo tài chính, chấm điểm doanh nghiệp, định giá cổ phiếu và lập kế hoạch đầu tư chứng khoán Việt Nam.">
+<meta name="theme-color" content="#002e27">
+<meta property="og:title" content="Hanadola Stock Analyzer">
+<meta property="og:description" content="Đọc báo cáo tài chính trong 3 phút. Biết cổ phiếu đáng mua ở giá nào.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="logo" href="#trang-chu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#e6f5c8"/><path d="M6 21l6-7 4 4 8-9" stroke="#00463c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Hanadola <span style="font-weight:600;color:#e6f5c8">Stock</span></a>
+  <nav class="tabs" aria-label="Chức năng">
+    <a href="#trang-chu">Trang chủ</a><a href="#demo">Demo</a>
+    <a href="#phan-tich"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Phân tích</a>
+    <a href="#ke-hoach"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Kế hoạch đầu tư</a>
+    <a href="#kien-thuc">Kiến thức thị trường</a><a href="#quan-tri" id="nav-admin" hidden>Quản trị</a>
+  </nav>
+  <div class="auth" id="auth"></div>
+</div></header>
+
+<main>
+<!-- TRANG CHỦ -->
+<section data-view="trang-chu" class="hx">
+  <header class="hx-hero">
+    <div class="hx-sky"></div><div class="hx-field" id="hx-field" aria-hidden="true"></div><div class="hx-fade"></div>
+    <div class="hx-hero-in"><h1>Biến báo cáo tài chính thành quyết định, <em>và quyết định thành lợi nhuận</em></h1></div>
+    <a class="hx-more" href="#trang-chu" data-jump="hx-black">Khám phá<span>↓</span></a>
+    <div class="hx-intro"><h3>Nền tảng phân tích cổ phiếu</h3><p>Hanadola Stock đọc báo cáo tài chính, chấm điểm doanh nghiệp, định giá cổ phiếu và lập kế hoạch giải ngân, chốt lời cho số vốn của bạn.</p>
+      <div class="hx-cta"><button class="hx-btn" data-open="reg">Đăng ký sử dụng</button><a class="hx-btn ghost" href="#demo">Xem báo cáo demo</a></div></div>
+  </header>
+
+  <section class="hx-black" id="hx-black"><div class="hx-black-in">
+    <div class="hx-glass hx-rv" id="home-card"></div>
+    <div class="hx-claim hx-rv"><h2>Đọc số liệu<br>Định giá<br>Ra quyết định</h2>
+      <p>Hàng trăm trang báo cáo tài chính được rút gọn thành một điểm số sức khỏe, một mức giá hợp lý và một kế hoạch hành động rõ ràng.</p>
+      <div class="hx-chain" aria-label="Quy trình: báo cáo tài chính, điểm, giá trị hợp lý, lợi nhuận"><span>BCTC</span><i></i><span>Điểm</span><i></i><span>Giá</span><i></i><span class="on">Lãi</span></div></div>
+  </div></section>
+
+  <section class="hx-what" id="hx-what"><div class="hx-sticky">
+    <div id="hx-bgs"></div>
+    <ul class="hx-list" id="hx-list"></ul>
+    <div class="hx-center"><p class="hx-kicker">Công cụ làm gì</p><div class="hx-word" id="hx-word">đọc.</div><h3 id="hx-wt"></h3><p class="d" id="hx-wd"></p></div>
+    <div class="hx-prog"><span id="hx-p1">01</span><b><i id="hx-pbar"></i></b><span>04</span></div>
+  </div></section>
+
+  <section class="hx-white"><div class="hx-model-in">
+    <div class="hx-rv"><p class="hx-label">Mô hình chấm điểm</p><h2 class="hx-xl" id="hx-mt">Tăng trưởng</h2><p class="d" id="hx-md"></p></div>
+    <div class="hx-acc hx-rv" id="hx-acc"></div>
+  </div></section>
+
+  <section class="hx-white" style="padding-top:0">
+    <p class="hx-label c hx-rv">Thị trường</p><h2 class="hx-xxl hx-rv">HOSE, HNX, UPCoM</h2>
+    <div class="hx-panel hx-rv"><div id="hx-iso1"></div>
+      <span class="hx-big" style="left:4%;top:8%">3 SÀN</span>
+      <div class="hx-call" style="left:4%;top:30%"><b>Tra cứu mã cổ phiếu</b>Danh mục các mã tiêu biểu trên HOSE, HNX, UPCoM, lọc theo sàn và ngành.</div>
+      <div class="hx-call" style="right:4%;bottom:10%"><b>Danh bạ công ty chứng khoán</b>Trụ sở, điện thoại, website của các công ty chứng khoán lớn tại Việt Nam.</div>
+      <div class="hx-call" style="left:6%;bottom:10%"><b>Quy định giao dịch</b>Biên độ giá, lô, bước giá, phiên khớp lệnh và thanh toán T+2.</div>
+      <span class="hx-big" style="right:5%;top:8%">T+2</span>
+    </div>
+    <div class="hx-two hx-rv"><h3>Hiểu thị trường trước khi xuống tiền</h3><p>Biết cổ phiếu niêm yết ở sàn nào, dao động tối đa bao nhiêu mỗi phiên, đặt lệnh lúc nào và mở tài khoản ở đâu. Mọi kiến thức nền tảng gói gọn trong tab Kiến thức thị trường.</p></div>
+  </section>
+
+  <section class="hx-white" style="padding-top:0">
+    <p class="hx-label c hx-rv">Lợi thế</p><h2 class="hx-xxl hx-rv">Phân tích, Định giá và Kế hoạch trong một công cụ</h2>
+    <div class="hx-panel hx-adv hx-rv"><div id="hx-iso2"></div>
+      <div class="hx-adv-list"><p>Gộp đọc báo cáo, định giá và quản lý vốn vào một nơi, Hanadola Stock giúp bạn đầu tư:</p><ol>
+        <li><span>01.</span><b>Nhanh</b><em>Có báo cáo phân tích trong khoảng 3 phút sau khi tải BCTC</em></li>
+        <li><span>02.</span><b>Khách quan</b><em>Dựa trên số liệu và 4 phương pháp định giá phổ biến</em></li>
+        <li><span>03.</span><b>Có kỷ luật</b><em>Vùng mua, cắt lỗ, chốt lời được tính sẵn cho vốn của bạn</em></li>
+        <li><span>04.</span><b>Bảo mật</b><em>Số liệu phân tích lưu trên trình duyệt của chính bạn</em></li></ol></div></div>
+  </section>
+
+  <section class="hx-grid"><div class="hx-grid-in">
+    <div class="hx-cell"><p class="hx-label">Cách hoạt động</p><h3>Ba bước để có báo cáo phân tích</h3><ol><li><b>Chọn mã và tải BCTC</b> – kéo thả file PDF, Word, Excel hoặc dán bảng số liệu.</li><li><b>Xem báo cáo</b> – điểm doanh nghiệp, giá trị hợp lý, so sánh đối thủ, chỉ số đáng lưu ý.</li><li><b>Lập kế hoạch</b> – nhập vốn để có số cổ phiếu, các đợt giải ngân, cắt lỗ và chốt lời.</li></ol></div>
+    <div class="hx-cell"><div class="hx-frame"><div id="hx-mini"></div></div></div>
+    <div class="hx-cell"><p class="hx-label">Câu hỏi thường gặp</p><h3>Trước khi bắt đầu</h3>
+      <details><summary>Công cụ có tự lấy giá cổ phiếu không?</summary><p>Bạn nhập giá hiện tại từ bảng giá của công ty chứng khoán. Báo cáo tính lại ngay khi giá thay đổi.</p></details>
+      <details><summary>Tôi lấy báo cáo tài chính ở đâu?</summary><p>Trên website quan hệ cổ đông của doanh nghiệp, hoặc CafeF, Vietstock. Nên dùng BCTC năm đã kiểm toán, bản hợp nhất.</p></details>
+      <details><summary>Có phân tích được ngân hàng, bảo hiểm không?</summary><p>Phiên bản hiện tại tối ưu cho doanh nghiệp sản xuất, thương mại, dịch vụ, bất động sản. Ngân hàng, bảo hiểm có cấu trúc báo cáo khác nên một số chỉ số không áp dụng.</p></details>
+      <details><summary>Kết quả có phải lời khuyên đầu tư?</summary><p>Không. Đây là công cụ tính toán dựa trên số liệu bạn cung cấp; quyết định cuối cùng là của bạn.</p></details></div>
+    <div class="hx-cell" style="display:flex;flex-direction:column;justify-content:center"><p class="hx-label">Bắt đầu</p><h3>Phân tích mã cổ phiếu của bạn ngay hôm nay</h3><p>Đăng ký thông tin, nhận mã kích hoạt từ Hanadola và mở khóa tab Phân tích cùng Kế hoạch đầu tư.</p><div class="hx-cta"><button class="hx-btn" style="background:#0b0d0f;color:#fff" data-open="reg">Đăng ký ngay</button><a class="hx-btn" style="border:1px solid #0b0d0f" href="#demo">Xem demo</a></div></div>
+  </div></section>
+  <footer class="hx-foot"><div class="in"><div><a href="https://hanadola.com">Hanadola Media &amp; Technology</a><a href="#kien-thuc">Kiến thức</a><a href="#quan-tri">Quản trị</a></div><span>© 2026 · Kết quả mang tính tham khảo, không phải lời khuyên đầu tư.</span></div></footer>
+</section>
+
+
+<!-- DEMO -->
+<section data-view="demo">
+  <div class="demobar"><div class="wrap"><span><b>Báo cáo demo</b> · Doanh nghiệp giả lập DEMO và các đối thủ DEMO-A, DEMO-B, DEMO-C. Số liệu minh họa, không phải mã thật.</span><button class="pri" data-open="reg" style="background:#002e27;color:#fff">Phân tích mã thật</button></div></div>
+  <div id="rep-demo"></div>
+</section>
+
+<!-- PHÂN TÍCH -->
+<section data-view="phan-tich">
+  <div class="gate"></div>
+  <div class="unl" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Phân tích cổ phiếu</h2>
+    <p class="lead">Chọn mã, tải báo cáo tài chính và nhập giá hiện tại. Đơn vị: <b>tỷ đồng</b>; số cổ phiếu: <b>triệu CP</b>; giá: <b>đồng</b>. Dữ liệu được lưu trên trình duyệt này.</p>
+    <div class="igrid">
+      <label class="f">Mã cổ phiếu<input id="i-ticker" data-i="ticker" list="dl-tickers" autocomplete="off" placeholder="Gõ hoặc chọn mã, VD: FPT"></label>
+      <label class="f">Tên công ty<input id="i-name" data-i="name"></label>
+      <label class="f">Ngành<input id="i-ind" data-i="ind"></label>
+      <label class="f">Giá hiện tại (đồng)<input id="i-price" data-i="price" inputmode="decimal"></label>
+    </div>
+    <datalist id="dl-tickers"></datalist>
+    <h3 style="margin-top:26px">Tải lên báo cáo tài chính</h3>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Tải lên file báo cáo tài chính">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+      <p style="margin:8px 0 4px"><b>Kéo thả file vào đây hoặc bấm để chọn</b></p>
+      <p class="hint" style="margin:0">PDF, Word (.docx), Excel (.xlsx, .xls, .csv). Chọn được nhiều file, ví dụ BCTC năm 2021–2025.</p>
+      <input type="file" id="file" multiple accept=".pdf,.docx,.xlsx,.xls,.csv" hidden>
+    </div>
+    <div class="igrid" style="margin-top:12px"><label class="f">Đơn vị số liệu trong file<select id="f-unit"><option value="auto">Tự nhận diện</option><option value="1">Tỷ đồng</option><option value="1e-3">Triệu đồng</option><option value="1e-6">Nghìn đồng</option><option value="1e-9">Đồng</option></select></label></div>
+    <div class="flog" id="flog"></div>
+    <div class="btns"><button type="button" id="b-ai" hidden>Đọc lại bằng AI (chính xác hơn)</button><button type="button" id="b-paste">Dán bảng từ Excel</button><button type="button" id="b-sample">Nạp số liệu mẫu</button><button type="button" id="b-clear">Xóa trắng</button></div>
+    <div class="card" id="p-paste" hidden><p class="hint" style="margin-top:0">Mỗi dòng: tên chỉ tiêu và các cột số theo năm. Dòng tiêu đề chứa các năm sẽ được dùng làm cột năm.</p><textarea id="p-text" rows="6"></textarea><div class="btns"><button class="pri" id="p-go">Áp dụng</button><button id="p-close">Đóng</button></div></div>
+    <details id="d-data" open><summary>Số liệu tài chính (xem và sửa)</summary><div class="scroll"><table class="itab" id="itab"></table></div><p class="hint">Capex nhập số dương. Vay nợ = vay ngắn hạn + dài hạn. LNST nên dùng LNST cổ đông công ty mẹ. Kiểm tra lại số liệu sau khi tải file.</p></details>
+    <details><summary>Giả định định giá</summary><div class="igrid" style="margin-top:10px">
+      <label class="f">P/E trung bình ngành<input id="i-pe" data-i="pe" inputmode="decimal" placeholder="Trống = trung vị đối thủ"></label>
+      <label class="f">P/B trung bình ngành<input id="i-pb" data-i="pb" inputmode="decimal" placeholder="Trống = trung vị đối thủ"></label>
+      <label class="f">Lợi suất kỳ vọng (%/năm)<input id="i-r" data-i="r" inputmode="decimal"></label>
+      <label class="f">Tăng trưởng 5 năm tới (%)<input id="i-g" data-i="g" inputmode="decimal" placeholder="Trống = tự tính"></label>
+      <label class="f">Tăng trưởng dài hạn (%)<input id="i-tg" data-i="tg" inputmode="decimal"></label>
+      <label class="f">Biên an toàn yêu cầu (%)<input id="i-mos" data-i="mos" inputmode="decimal"></label></div></details>
+    <details open><summary>Đối thủ cùng ngành để so sánh</summary><div class="scroll"><table class="ptab" id="ptab"></table></div><p class="hint">Lấy P/E, P/B, ROE, biên lợi nhuận… của đối thủ từ CafeF, Vietstock hoặc báo cáo của công ty chứng khoán.</p></details>
+  </div></div>
+  <div id="rep-tool"></div>
+  </div>
+</section>
+
+<!-- KẾ HOẠCH -->
+<section data-view="ke-hoach">
+  <div class="gate"></div>
+  <div class="unl" hidden>
+  <div class="band"><div class="wrap">
+    <h2 id="pl-title">Kế hoạch đầu tư</h2>
+    <p class="lead">Kế hoạch dựa trên giá trị hợp lý từ tab Phân tích. Bạn có thể sửa từng thông số.</p>
+    <div class="igrid">
+      <label class="f">Mã cổ phiếu<input id="p-ticker" list="dl-tickers"></label>
+      <label class="f">Giá hiện tại (đồng)<input id="p-price" inputmode="decimal"></label>
+      <label class="f">Giá trị hợp lý (đồng)<input id="p-fv" inputmode="decimal"></label>
+      <label class="f">Giá mục tiêu cao (đồng)<input id="p-t2" inputmode="decimal"></label>
+      <label class="f">Điểm doanh nghiệp (0–100)<input id="p-score" inputmode="decimal"></label>
+      <label class="f">Tổng vốn đầu tư của bạn (đồng)<input id="p-cap" inputmode="decimal"></label>
+      <label class="f">Khẩu vị rủi ro<select id="p-prof"><option value="0">Thận trọng</option><option value="1" selected>Cân bằng</option><option value="2">Mạo hiểm</option></select></label>
+      <label class="f">Rủi ro tối đa chấp nhận (% tổng vốn)<input id="p-risk" inputmode="decimal"></label>
+      <label class="f">Biên an toàn (%)<input id="p-mos" inputmode="decimal"></label>
+      <label class="f">Phí giao dịch (%/chiều)<input id="p-fee" inputmode="decimal"></label>
+      <label class="f">Giá cắt lỗ (trống = tự tính)<input id="p-stop" inputmode="decimal"></label>
+    </div>
+    <div class="btns"><button id="p-sync" class="pri">Lấy lại từ kết quả phân tích</button></div>
+  </div></div>
+  <div id="plan-out"></div>
+  </div>
+</section>
+
+<!-- KIẾN THỨC -->
+<section data-view="kien-thuc">
+  <div class="band"><div class="wrap">
+    <h2>Kiến thức thị trường chứng khoán Việt Nam</h2>
+    <nav class="subnav" aria-label="Mục kiến thức"><a href="#kien-thuc" data-jump="k-san">Sàn & cơ quan quản lý</a><a href="#kien-thuc" data-jump="k-quydinh">Quy định giao dịch</a><a href="#kien-thuc" data-jump="k-ma">Tra cứu mã cổ phiếu</a><a href="#kien-thuc" data-jump="k-ctck">Công ty chứng khoán</a></nav>
+    <h3 id="k-san" class="ktitle">Sàn giao dịch và cơ quan quản lý</h3>
+    <div class="excard" id="k-ex"></div>
+    <h3 id="k-quydinh" class="ktitle">Quy định giao dịch cơ bản</h3>
+    <div class="scroll card" style="padding:6px 12px"><table class="stack"><thead><tr><th>Nội dung</th><th>HOSE</th><th>HNX</th><th>UPCoM</th></tr></thead><tbody>
+      <tr><td>Biên độ dao động giá</td><td>±7%</td><td>±10%</td><td>±15%</td></tr>
+      <tr><td>Lô giao dịch</td><td>100 cổ phiếu (lô lẻ 1–99)</td><td>100 cổ phiếu</td><td>100 cổ phiếu</td></tr>
+      <tr><td>Bước giá cổ phiếu</td><td style="white-space:normal">10đ (giá &lt;10.000) · 50đ (10.000–49.950) · 100đ (≥50.000)</td><td>100đ</td><td>100đ</td></tr>
+      <tr><td>Khớp lệnh mở cửa (ATO)</td><td>9:00–9:15</td><td>—</td><td>—</td></tr>
+      <tr><td>Khớp lệnh liên tục</td><td>9:15–11:30 · 13:00–14:30</td><td>9:00–11:30 · 13:00–14:30</td><td>9:00–11:30 · 13:00–15:00</td></tr>
+      <tr><td>Khớp lệnh đóng cửa (ATC)</td><td>14:30–14:45</td><td>14:30–14:45</td><td>—</td></tr>
+      <tr><td>Thanh toán</td><td>T+2</td><td>T+2</td><td>T+2</td></tr>
+      <tr><td>Thuế khi bán</td><td colspan="3" style="text-align:center">0,1% giá trị bán · cổ tức tiền mặt chịu thuế TNCN 5%</td></tr>
+    </tbody></table></div>
+    <p class="hint">Quy định có thể thay đổi; đối chiếu tại hsx.vn và hnx.vn trước khi giao dịch.</p>
+    <h3 id="k-ma" class="ktitle">Tra cứu mã cổ phiếu</h3>
+    <div class="igrid"><label class="f">Tìm theo mã, tên hoặc ngành<input id="k-q" placeholder="VD: ngân hàng, HPG, thép"></label><label class="f">Sàn<select id="k-ex-f"><option value="">Tất cả</option><option>HOSE</option><option>HNX</option><option>UPCoM</option></select></label><label class="f">Ngành<select id="k-ind"><option value="">Tất cả</option></select></label></div>
+    <p class="hint" id="k-count"></p>
+    <div class="scroll card" style="padding:6px 12px;max-height:560px;overflow:auto"><table class="stack" id="k-tab"></table></div>
+    <p class="hint">Danh mục gồm các mã tiêu biểu, vốn hóa lớn và thanh khoản cao. Toàn thị trường có khoảng 1.600 mã; danh sách đầy đủ xem tại <a href="https://www.hsx.vn">hsx.vn</a> và <a href="https://www.hnx.vn">hnx.vn</a>. Sàn niêm yết có thể thay đổi khi doanh nghiệp chuyển sàn.</p>
+    <h3 id="k-ctck" class="ktitle">Công ty chứng khoán tại Việt Nam</h3>
+    <div class="igrid"><label class="f">Tìm công ty<input id="b-q" placeholder="VD: SSI, Hà Nội"></label></div>
+    <div class="scroll card" style="padding:6px 12px;margin-top:12px"><table class="stack" id="b-tab"></table></div>
+    <p class="hint">Địa chỉ trụ sở chính theo đơn vị hành chính mới; liên hệ trực tiếp công ty để được hỗ trợ mở tài khoản.</p>
+  </div></div>
+</section>
+
+<!-- QUẢN TRỊ -->
+<section data-view="quan-tri"><div class="band"><div class="wrap" id="admin"></div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">© Hanadola Media &amp; Technology · Công cụ tính toán dựa trên số liệu người dùng cung cấp và các phương pháp định giá phổ biến; kết quả mang tính tham khảo, không phải lời khuyên đầu tư. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình. · <a href="#quan-tri">Quản trị</a></div></footer>
+
+<div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><button class="x" id="m-x" aria-label="Đóng">Đóng</button><div id="m-body"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
