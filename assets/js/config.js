@@ -2,17 +2,17 @@
  * CẤU HÌNH HANADOLLARS STOCK ANALYZER
  * Sửa file này rồi commit lên GitHub, Vercel sẽ tự cập nhật website.
  *
- * email     : email nhận đăng ký của khách (để trống nếu không dùng)
- * zalo      : số điện thoại Zalo nhận đăng ký, VD '0912345678' (để trống nếu không dùng)
- * web       : website liên hệ hiển thị cho khách
- * adminHash : mã băm mật khẩu trang Quản trị. Mặc định ứng với mật khẩu Hanadola@2026.
- *             Đổi mật khẩu: vào #quan-tri → "Đổi mật khẩu quản trị" → dán mã băm mới vào đây.
- * secret    : chuỗi bí mật dùng tạo mã kích hoạt. Đổi chuỗi này thì mọi mã đã cấp trước đó hết hiệu lực.
+ * email : email liên hệ hiển thị cho khách (để trống nếu không dùng)
+ * zalo  : số điện thoại Zalo liên hệ, VD '0912345678' (để trống nếu không dùng)
+ * web   : website liên hệ hiển thị cho khách
+ *
+ * Đăng ký / đăng nhập / quản trị chạy qua API phía máy chủ (thư mục /api), cấu hình
+ * bằng biến môi trường trên Vercel (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
+ * RESEND_API_KEY, MAIL_FROM, ADMIN_NOTIFY_EMAIL, ADMIN_PASSWORD, SESSION_SECRET,
+ * CODE_PEPPER, SITE_URL) – xem README.md.
  */
 window.HND_CONFIG = {
   email: '',
   zalo: '',
-  web: 'https://hanadola.com',
-  adminHash: '2chdmpmz9ja',
-  secret: 'HND|stock|2026|v1'
+  web: 'https://hanadola.com'
 };

@@ -117,6 +117,7 @@ ol.st{margin:10px 0 0;padding-left:1.4em}ol.st li{margin:10px 0;padding-left:4px
 mark{background:linear-gradient(180deg,transparent 40%,var(--ybg) 40%);color:inherit;padding:0 3px;font-weight:700}
 .empty{padding:22px;border:2px dashed var(--line);border-radius:14px;color:var(--mute);background:var(--panel)}
 .chip{display:inline-block;padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,var(--mint),#9be15d);color:#05302a;font-size:12px;font-weight:700}
+.chip.y{background:var(--ybg);color:#7a5c00}.chip.r{background:var(--rbg);color:var(--dn)}
 /* trang chủ */
 .home h1 span{background:linear-gradient(90deg,var(--gold),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ticks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:14px}.ticks span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:6px 12px;color:#e2f3ec}.ticks i{color:var(--mint);font-style:normal;margin-right:6px;font-weight:800}
