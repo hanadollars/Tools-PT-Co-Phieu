@@ -1,6 +1,6 @@
 # Hanadola Stock Analyzer – hướng dẫn cho Claude Code
 
-Website tĩnh (HTML/CSS/JS thuần, không build) phân tích báo cáo tài chính cổ phiếu Việt Nam của Hanadola Media & Technology. Deploy tự động lên Vercel mỗi khi push lên nhánh `main` của repo GitHub `hanadollars/Tools-PT-Co-Phieu`.
+Website tĩnh (HTML/CSS/JS thuần, không build) phân tích báo cáo tài chính cổ phiếu Việt Nam của HanaDollars. Deploy tự động lên Vercel mỗi khi push lên nhánh `main` của repo GitHub `hanadollars/Tools-PT-Co-Phieu`.
 
 ## Cấu trúc
 - `index.html` – khung trang, 6 view theo hash: `#trang-chu`, `#demo`, `#phan-tich`, `#ke-hoach`, `#kien-thuc`, `#quan-tri`

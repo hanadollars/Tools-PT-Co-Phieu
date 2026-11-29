@@ -1,6 +1,6 @@
 # Hanadola Stock Analyzer
 
-Website phân tích báo cáo tài chính cổ phiếu Việt Nam của Hanadola Media & Technology: chấm điểm doanh nghiệp, định giá theo 4 phương pháp, so sánh đối thủ, lập kế hoạch đầu tư và tra cứu kiến thức thị trường.
+Website phân tích báo cáo tài chính cổ phiếu Việt Nam của HanaDollars: chấm điểm doanh nghiệp, định giá theo 4 phương pháp, so sánh đối thủ, lập kế hoạch đầu tư và tra cứu kiến thức thị trường.
 
 Website tĩnh (HTML + CSS + JavaScript), **không cần build**, chạy trực tiếp trên Vercel.
 
