@@ -1,5 +1,5 @@
 /*
- * CẤU HÌNH HANADOLA STOCK ANALYZER
+ * CẤU HÌNH HANADOLLARS STOCK ANALYZER
  * Sửa file này rồi commit lên GitHub, Vercel sẽ tự cập nhật website.
  *
  * email     : email nhận đăng ký của khách (để trống nếu không dùng)

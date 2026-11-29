@@ -1,4 +1,4 @@
-# Hanadola Stock Analyzer
+# HanaDollars Stock Analyzer
 
 Website phân tích báo cáo tài chính cổ phiếu Việt Nam của HanaDollars: chấm điểm doanh nghiệp, định giá theo 4 phương pháp, so sánh đối thủ, lập kế hoạch đầu tư và tra cứu kiến thức thị trường.
 
@@ -33,7 +33,7 @@ Hoặc dùng dòng lệnh:
 cd hanadola-stock-analyzer
 git init
 git add .
-git commit -m "Hanadola Stock Analyzer"
+git commit -m "HanaDollars Stock Analyzer"
 git branch -M main
 git remote add origin https://github.com/<tài-khoản>/hanadola-stock-analyzer.git
 git push -u origin main
@@ -65,7 +65,7 @@ git push -u origin main
 
 ## Quy trình cấp mã cho khách
 
-1. Khách bấm **Đăng ký**, điền thông tin, sao chép và gửi cho Hanadola qua email/Zalo.
+1. Khách bấm **Đăng ký**, điền thông tin, sao chép và gửi cho HanaDollars qua email/Zalo.
 2. Bạn vào **#quan-tri**, dán nội dung khách gửi, chọn thời hạn (1–12 tháng hoặc vĩnh viễn), bấm **Tạo mã kích hoạt**, gửi tin nhắn cho khách.
 3. Khách bấm **Đăng nhập**, nhập email và mã để mở tab Phân tích và Kế hoạch đầu tư.
 
