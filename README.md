@@ -14,6 +14,7 @@ hanadola-stock-analyzer/
 ├── vercel.json           # Cấu hình Vercel: header bảo mật, cache
 ├── assets/
 │   ├── css/style.css     # Giao diện
+│   ├── img/              # Ảnh trang chủ (nền hero, các bước, thẻ trụ cột, ảnh thành phố) – xem mục Nguồn ảnh
 │   └── js/
 │       ├── config.js     # ← CẤU HÌNH: email, Zalo, mật khẩu quản trị
 │       ├── data.js       # Danh mục mã cổ phiếu, sàn, công ty chứng khoán
@@ -69,6 +70,24 @@ git push -u origin main
 3. Khách bấm **Đăng nhập**, nhập email và mã để mở tab Phân tích và Kế hoạch đầu tư.
 
 Danh sách khách đã cấp mã lưu trên trình duyệt dùng để quản trị. Thường xuyên bấm **Sao chép danh sách dán vào Excel** để sao lưu.
+
+## Nguồn ảnh
+
+Ảnh trang chủ (`assets/img/`) lấy từ Pexels, giấy phép Pexels License (miễn phí cho mục đích thương mại, không cần ghi nguồn bắt buộc – vẫn ghi lại đây để minh bạch):
+
+| File | Ảnh gốc | Tác giả |
+|---|---|---|
+| `hero-bg.webp` | [Close-Up Shot of a Graph](https://www.pexels.com/photo/close-up-shot-of-a-graph-7947742/) | RDNE Stock project |
+| `what-1-doc.webp` | [Close-up Photo of a Document with Pens on Top](https://www.pexels.com/photo/close-up-photo-of-a-document-with-pens-on-top-7821566/) | RDNE Stock project |
+| `what-2-score.webp` | [Business professional analyzing charts at desk](https://www.pexels.com/photo/business-professional-analyzing-charts-at-desk-30535623/) | Vitaly Gariev |
+| `what-3-value.webp` | [Stock Exchange Charts](https://www.pexels.com/photo/stock-exchange-charts-4960438/) | George Morina |
+| `what-4-plan.webp` | [Modern Digital Trading Workspace with Charts](https://www.pexels.com/photo/modern-digital-trading-workspace-with-charts-31738798/) | Jakub Zerdzicki |
+| `card-1-growth.webp` | [White Blue and Black Paper](https://www.pexels.com/photo/white-blue-and-black-paper-7947849/) | RDNE Stock project |
+| `card-2-profit.webp` | [Woman in a Beige Jacket Analyzing the Graph on her Laptop](https://www.pexels.com/photo/woman-in-a-beige-jacket-analyzing-the-graph-on-her-laptop-7173026/) | Nataliya Vaitkevich |
+| `card-3-health.webp` | [Report Paper on a White Board](https://www.pexels.com/photo/report-paper-on-a-white-board-7876383/) | Karola G (kaboompics) |
+| `card-4-cashflow.webp` | [Photo of Paper with Graphs](https://www.pexels.com/photo/photo-of-paper-with-graphs-7947757/) | RDNE Stock project |
+| `card-5-valuation.webp` | [Close-up of Finance Document with Calculator and Glasses](https://www.pexels.com/photo/close-up-of-finance-document-with-calculator-and-glasses-33175673/) | Bia Limova |
+| `city-hcm.webp` | [Ho Chi Minh City at Night](https://www.pexels.com/photo/ho-chi-minh-city-at-night-8228852/) | Dương Nhân |
 
 ## Lưu ý
 

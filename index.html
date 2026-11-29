@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hanadola Stock Analyzer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="Hanadola Stock Analyzer – phân tích báo cáo tài chính, chấm điểm doanh nghiệp, định giá cổ phiếu và lập kế hoạch đầu tư chứng khoán Việt Nam.">
 <meta name="theme-color" content="#002e27">
 <meta property="og:title" content="Hanadola Stock Analyzer">
@@ -21,7 +21,7 @@
     <a href="#trang-chu">Trang chủ</a><a href="#demo">Demo</a>
     <a href="#phan-tich"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Phân tích</a>
     <a href="#ke-hoach"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Kế hoạch đầu tư</a>
-    <a href="#kien-thuc">Kiến thức thị trường</a><a href="#quan-tri" id="nav-admin" hidden>Quản trị</a>
+    <a href="#kien-thuc">Kiến thức</a><a href="#quan-tri" id="nav-admin" hidden>Quản trị</a>
   </nav>
   <div class="auth" id="auth"></div>
 </div></header>
@@ -30,11 +30,15 @@
 <!-- TRANG CHỦ -->
 <section data-view="trang-chu" class="hx">
   <header class="hx-hero">
-    <div class="hx-sky"></div><div class="hx-field" id="hx-field" aria-hidden="true"></div><div class="hx-fade"></div>
-    <div class="hx-hero-in"><h1>Biến báo cáo tài chính thành quyết định, <em>và quyết định thành lợi nhuận</em></h1></div>
+    <div class="hx-sky"></div><div class="hx-hero-img" aria-hidden="true"></div><div class="hx-field" id="hx-field" aria-hidden="true"></div><div class="hx-fade"></div>
+    <div class="hx-hero-in">
+      <p class="hx-kick-sm">Công cụ phân tích cổ phiếu cho nhà đầu tư Việt Nam</p>
+      <h1>Biết cổ phiếu nào đáng mua <em>– và mua ở giá nào</em></h1>
+      <p class="hx-sub">Tải báo cáo tài chính lên, sau 3 phút bạn có điểm sức khỏe doanh nghiệp, giá trị hợp lý của cổ phiếu và kế hoạch mua – chốt lời cho đúng số vốn của mình.</p>
+      <div class="hx-cta"><button class="hx-btn" data-open="reg">Đăng ký dùng ngay</button><a class="hx-btn ghost" href="#demo">Xem báo cáo mẫu</a></div>
+      <div class="hx-badges"><span>Không cần biết đọc BCTC</span><span>4 phương pháp định giá</span><span>Cổ phiếu HOSE, HNX, UPCoM</span></div>
+    </div>
     <a class="hx-more" href="#trang-chu" data-jump="hx-black">Khám phá<span>↓</span></a>
-    <div class="hx-intro"><h3>Nền tảng phân tích cổ phiếu</h3><p>Hanadola Stock đọc báo cáo tài chính, chấm điểm doanh nghiệp, định giá cổ phiếu và lập kế hoạch giải ngân, chốt lời cho số vốn của bạn.</p>
-      <div class="hx-cta"><button class="hx-btn" data-open="reg">Đăng ký sử dụng</button><a class="hx-btn ghost" href="#demo">Xem báo cáo demo</a></div></div>
   </header>
 
   <section class="hx-black" id="hx-black"><div class="hx-black-in">
@@ -58,7 +62,7 @@
 
   <section class="hx-white" style="padding-top:0">
     <p class="hx-label c hx-rv">Thị trường</p><h2 class="hx-xxl hx-rv">HOSE, HNX, UPCoM</h2>
-    <div class="hx-panel hx-rv"><div id="hx-iso1"></div>
+    <div class="hx-panel hx-rv"><img class="hx-cityimg" src="/assets/img/city-hcm.webp" alt="Toàn cảnh trung tâm Thành phố Hồ Chí Minh về đêm" width="1200" height="420" loading="lazy"><div id="hx-iso1"></div>
       <span class="hx-big" style="left:4%;top:8%">3 SÀN</span>
       <div class="hx-call" style="left:4%;top:30%"><b>Tra cứu mã cổ phiếu</b>Danh mục các mã tiêu biểu trên HOSE, HNX, UPCoM, lọc theo sàn và ngành.</div>
       <div class="hx-call" style="right:4%;bottom:10%"><b>Danh bạ công ty chứng khoán</b>Trụ sở, điện thoại, website của các công ty chứng khoán lớn tại Việt Nam.</div>
