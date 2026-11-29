@@ -1,4 +1,4 @@
-/* Hanadola Stock Analyzer – giao diện v3: xanh ngọc sàn chứng khoán, điểm nhấn vàng, bảng kẻ ô rõ ràng */
+/* HanaDollars Stock Analyzer – giao diện v3: xanh ngọc sàn chứng khoán, điểm nhấn vàng, bảng kẻ ô rõ ràng */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f8f7,#081311);--panel:light-dark(#ffffff,#0f1d1a);--ink:light-dark(#0d2420,#e8f2ef);--mute:light-dark(#58706a,#93aaa3);
 --line:light-dark(#d5e3df,#1f3631);--soft:light-dark(#eaf3f0,#13241f);--zebra:light-dark(#f6faf9,#11201c);--hover:light-dark(#e6f6ef,#173229);
