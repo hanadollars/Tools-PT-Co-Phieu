@@ -6,17 +6,13 @@
 
 create extension if not exists pgcrypto;
 
+-- Chỉ thu thập tối thiểu dữ liệu cần để tạo tài khoản và gửi mã kích hoạt
+-- (không thu thập ngày sinh, địa chỉ, tỉnh/thành, thông tin tài khoản chứng khoán).
 create table if not exists public.customers (
   id                uuid primary key default gen_random_uuid(),
   full_name         text not null,
-  dob               date not null,
   email             text not null unique,
-  phone             text not null,
-  city              text not null,
-  address           text not null,
-  has_account       boolean not null default false,
-  account_duration  text,
-  broker            text,
+  phone             text,
   password_hash     text not null,
   code_hash         text not null,
   code_issued_at    timestamptz,

@@ -109,7 +109,7 @@ function analyze(S){
   {n:'Khả năng sinh lời',v:wav([[sc(L.roe,.05,.25),.5],[sc(L.nm,0,.2),.25],[sc(L.roa,.02,.12),.25]]),d:`ROE ${pc(L.roe)} · ROA ${pc(L.roa)} · Biên ròng ${pc(L.nm)}`},
   {n:'Sức khỏe tài chính',v:wav([[sc(L.de,2,0),.3],[sc(L.cr,.8,2),.2],[L.icr==null?(L.interest?null:100):sc(L.icr,1.5,10),.2],[sc(z,1.1,3.6),.3]]),d:`Vay/VCSH ${nf(L.de,2)} · Thanh toán hiện hành ${nf(L.cr,2)} · Z'' ${nf(z,2)}`},
   {n:'Dòng tiền & chất lượng LN',v:wav([[sc(cfoAvg,0,1.2),.6],[fcfPos,.4]]),d:`Dòng tiền HĐKD/LNST ${nf(cfoAvg,2)} lần · FCF dương ${fc.filter(x=>x>0).length}/${fc.length} năm`},
-  {n:'Định giá',v:sc(up,-.3,.4),d:up==null?'Cần giá hiện tại và P/E, P/B ngành':`Giá trị hợp lý ${vnd(fv)} · ${sgn(up)}${pc(up)} so với giá`}];
+  {n:'Định giá',v:sc(up,-.3,.4),d:up==null?'Cần giá hiện tại và P/E, P/B ngành':`Giá trị ước tính ${vnd(fv)} · ${sgn(up)}${pc(up)} so với giá`}];
  const total=wav(SC.map((s,i)=>[s.v,[.2,.25,.2,.15,.2][i]]));
  // so sánh đối thủ
  const self={t:(S.info.ticker||'Mã phân tích').toUpperCase(),pe:peNow,pb:pbNow,roe:L.roe,nm:L.nm,g:L.niG,de:L.de,self:1};
@@ -118,15 +118,12 @@ function analyze(S){
  return{ok:true,I,R,L,P,revC,niC,span,pio,pS,pN:pAv.length,z,M,fv,up,peNow,pbNow,peg,dy,eps,bv,gUsed,fcfB,cfoAvg,SC,total,peers,self,PM,beat,cmp}}
 
 const rating=s=>s==null?['—','#9fb']:s>=80?['Xuất sắc','#3ddc84']:s>=65?['Tốt','#9be15d']:s>=50?['Trung bình','#f5d34a']:s>=35?['Yếu','#ffb14a']:['Rủi ro cao','#ff6f59'];
-function recOf(A){const s=A.total,u=A.up,m=A.I.mos;
- if(u==null)return s>=65?['THEO DÕI ĐỂ MUA','#9be15d','Doanh nghiệp chất lượng tốt; cần giá hiện tại và bội số ngành để biết giá đã hấp dẫn chưa.']:s>=50?['THEO DÕI','#f5d34a','Chất lượng trung bình; cần định giá trước khi quyết định.']:['TRÁNH','#ff6f59','Nền tảng tài chính yếu.'];
- if(s>=65&&u>=m)return['MUA','#3ddc84','Doanh nghiệp chất lượng tốt và giá đang chiết khấu đủ biên an toàn.'];
- if(s>=65&&u>=0)return['TÍCH LŨY','#9be15d','Chất lượng tốt, giá quanh vùng hợp lý: mua dần, ưu tiên các nhịp điều chỉnh.'];
- if(s>=65)return['CHỜ GIÁ TỐT','#f5d34a','Doanh nghiệp tốt nhưng giá đã phản ánh kỳ vọng: đưa vào danh sách theo dõi.'];
- if(s>=50&&u>=m)return['MUA THĂM DÒ','#9be15d','Chất lượng trung bình nhưng giá rẻ: chỉ giải ngân tỷ trọng nhỏ.'];
- if(s>=50)return['NẮM GIỮ / THEO DÕI','#f5d34a','Chất lượng trung bình, giá không đủ rẻ: chưa nên mua mới.'];
- if(s>=35)return['HẠN CHẾ','#ffb14a','Nhiều điểm yếu tài chính; chỉ phù hợp khi có câu chuyện chuyển mình rõ ràng.'];
- return['TRÁNH','#ff6f59','Rủi ro tài chính cao, không phù hợp đầu tư dài hạn.']}
+function recOf(A){const s=A.total,u=A.up,m=A.I.mos,qa=s>=65?'Tốt':s>=50?'Trung bình':'Yếu';
+ if(u==null)return['Cần giá để so sánh','#9be15d',`Cần nhập giá hiện tại và bội số định giá ngành để so sánh với giá trị ước tính. Chất lượng tài chính theo mô hình: ${qa}.`];
+ const label=u>=0?'Giá thấp hơn ước tính':u>=-.1?'Giá quanh ước tính':'Giá cao hơn ước tính';
+ const color=u>=m?'#3ddc84':u>=0?'#9be15d':u>=-.1?'#f5d34a':'#ff6f59';
+ const note=u>=m?`Giá hiện tại thấp hơn giá trị ước tính ${pc(u)}, cao hơn biên an toàn ${pc(m,0)} theo mô hình.`:u>=0?`Giá hiện tại thấp hơn giá trị ước tính ${pc(u)}.`:u>=-.1?'Giá hiện tại gần với giá trị ước tính theo mô hình.':`Giá hiện tại cao hơn giá trị ước tính ${pc(-u)}.`;
+ return[label,color,`${note} Chất lượng tài chính theo mô hình: ${qa}.`]}
 function insights(A){const S1=[],W1=[],L=A.L,P=A.P,I=A.I;
  const push=(c,a,t)=>{if(c===1)S1.push([a,t]);else if(c===-1)W1.push([a,t])};
  if(A.revC!=null)push(A.revC>=.12?1:A.revC<0?-1:0,3,`Doanh thu ${A.revC>=0?'tăng':'giảm'} bình quân <mark>${pc(Math.abs(A.revC))}/năm</mark>.`);
@@ -143,7 +140,7 @@ function insights(A){const S1=[],W1=[],L=A.L,P=A.P,I=A.I;
  if(A.pN>=6)push(A.pS>=7?1:A.pS<=3?-1:0,3,`Piotroski F-Score <mark>${A.pS}/${A.pN}</mark> – ${A.pS>=7?'nền tảng đang cải thiện toàn diện':'nhiều chỉ tiêu đang xấu đi'}.`);
  if(A.z!=null&&A.z<=1.1)push(-1,6,`Z''-Score <mark>${nf(A.z,2)}</mark> nằm trong vùng rủi ro tài chính.`);
  if(A.dy!=null&&A.dy>=.04)push(1,2,`Tỷ suất cổ tức tiền mặt <mark>${pc(A.dy)}</mark>.`);
- if(A.up!=null)push(A.up>=I.mos?1:A.up<-.1?-1:0,6,A.up>=0?`Giá đang thấp hơn giá trị hợp lý <mark>${pc(A.up)}</mark>.`:`Giá đang cao hơn giá trị hợp lý <mark>${pc(-A.up)}</mark>, dư địa tăng hạn chế.`);
+ if(A.up!=null)push(A.up>=I.mos?1:A.up<-.1?-1:0,6,A.up>=0?`Giá đang thấp hơn giá trị ước tính <mark>${pc(A.up)}</mark>.`:`Giá đang cao hơn giá trị ước tính <mark>${pc(-A.up)}</mark>, chênh lệch so với mô hình không lớn.`);
  if(A.peg!=null&&A.peg<1)push(1,3,`PEG <mark>${nf(A.peg,2)}</mark> < 1: P/E thấp so với tốc độ tăng trưởng.`);
  if(A.cmp>=3)push(A.beat/A.cmp>=.6?1:A.beat/A.cmp<=.34?-1:0,4,`Vượt trung vị đối thủ ở <mark>${A.beat}/${A.cmp} chỉ tiêu</mark>.`);
  S1.sort((a,b)=>b[0]-a[0]);W1.sort((a,b)=>b[0]-a[0]);return{S:S1.map(x=>x[1]),W:W1.map(x=>x[1])}}
@@ -153,7 +150,7 @@ function gaugeSVG(s,lbl){const P=(v,R)=>{const t=Math.PI*(1-v/100);return[120+R*
  let h=[[0,35,'#ff6f59'],[35,50,'#ffb14a'],[50,65,'#f5d34a'],[65,80,'#9be15d'],[80,100,'#3ddc84']].map(([a,b,c])=>`<path d="${arc(a+.6,b-.6)}" stroke="${c}" stroke-width="18" fill="none"/>`).join('');
  if(s!=null)h+=`<line class="needle" x1="120" y1="124" x2="42" y2="124" stroke="#fff" stroke-width="4" stroke-linecap="round" style="transform:rotate(${(s*1.8).toFixed(1)}deg)"/>`;
  return`<svg viewBox="0 0 240 172" role="img" aria-label="${esc(lbl||'Điểm sức khỏe doanh nghiệp')}">${h}<circle cx="120" cy="124" r="8" fill="#fff"/><text x="120" y="162" text-anchor="middle" fill="#fff" font-family="Be Vietnam Pro" font-weight="800" font-size="30">${s==null?'—':Math.round(s)+'/100'}</text><text x="18" y="146" fill="#b9d6cb" font-size="11">0</text><text x="214" y="146" fill="#b9d6cb" font-size="11">100</text><text x="120" y="16" text-anchor="middle" fill="#e6f5c8" font-size="12">Điểm sức khỏe doanh nghiệp</text></svg>`}
-const vText=A=>A.up==null?'Chưa định giá':A.up>=A.I.mos?'Rẻ – có biên an toàn':A.up>=0?'Dưới giá trị hợp lý':A.up>=-.1?'Hợp lý':'Đắt so với giá trị';
+const vText=A=>A.up==null?'Chưa so sánh được với giá':A.up>=A.I.mos?'Dưới giá trị ước tính, vượt biên an toàn mô hình':A.up>=0?'Dưới giá trị ước tính':A.up>=-.1?'Gần giá trị ước tính':'Trên giá trị ước tính';
 const pinPos=A=>A.up==null?50:clamp(50-A.up/.6*100,3,97);
 const RT=[
  ['Tăng trưởng doanh thu',r=>pc(r.revG),r=>r.revG==null?'':r.revG>=.15?'g':r.revG<0?'r':''],
@@ -173,15 +170,17 @@ const RT=[
  ['Dòng tiền HĐKD/LNST',r=>nf(r.cfoni,2),r=>r.cfoni==null?'':r.cfoni>=1?'g':r.cfoni<.6?'r':''],
  ['Dòng tiền tự do (tỷ)',r=>nf(r.fcf),r=>r.fcf==null?'':r.fcf>0?'g':'r'],
  ['Tỷ lệ chi trả cổ tức',r=>pc(r.payout),()=>'']];
+const LEGAL_NOTICE='HanaDollars không phải công ty chứng khoán và không cung cấp dịch vụ tư vấn đầu tư chứng khoán. Kết quả là phép tính tự động từ số liệu do người dùng cung cấp, chỉ phục vụ học tập và tham khảo, không phải khuyến nghị mua, bán hay nắm giữ bất kỳ chứng khoán nào. Người dùng tự chịu trách nhiệm với quyết định đầu tư của mình.';
+const legalNoticeHTML=()=>`<div class="legal-notice"><div class="wrap">${esc(LEGAL_NOTICE)}</div></div>`;
 function reportHTML(A,S,mode){
  const tk=esc((S.info.ticker||'MÃ CK').toUpperCase());
- if(!A.ok)return`<div class="band"><div class="wrap"><div class="empty">Tải báo cáo tài chính hoặc nhập ít nhất Doanh thu thuần và LNST của một năm để xem báo cáo phân tích.</div></div></div>`;
+ if(!A.ok)return`${legalNoticeHTML()}<div class="band"><div class="wrap"><div class="empty">Tải báo cáo tài chính hoặc nhập ít nhất Doanh thu thuần và LNST của một năm để xem báo cáo phân tích.</div></div></div>`;
  const I=A.I,L=A.L,rt=rating(A.total),rc=recOf(A),ins=insights(A);
  const c=(v,g,b,inv)=>v==null?'':inv?(v<=g?'g':v>=b?'r':'y'):(v>=g?'g':v<=b?'r':'y');
  const bd=[['P/E',nf(A.peNow,1),c(A.peNow,12,20,1)],['P/B',nf(A.pbNow,2),c(A.pbNow,1.5,3,1)],['EPS',nf(A.eps)+' đ',''],['Tăng trưởng LN',sgn(L.niG)+pc(L.niG),c(L.niG,.1,0)],['ROE',pc(L.roe),c(L.roe,.15,.1)],['Biên LN ròng',pc(L.nm),c(L.nm,.1,.03)],['Vay/VCSH',nf(L.de,2),c(L.de,.6,1.5,1)],['Cổ tức',pc(A.dy),c(A.dy,.04,.01)]];
  const zz=A.z==null?['Thiếu dữ liệu','']:A.z>2.6?['Vùng an toàn','up']:A.z>1.1?['Vùng cảnh báo','rf']:['Vùng nguy hiểm','dn'];
  const vs=A.M.map(m=>m.v).filter(Boolean),mx=Math.max(...vs,I.price||0,A.fv||0)*1.12||1,zl=A.fv*(1-I.mos),zh=A.fv*(1-I.mos/2);
- const rows=[...A.M.map(m=>({n:m.n,v:m.v})),{n:'Giá trị hợp lý (bình quân)',v:A.fv,fv:1}];
+ const rows=[...A.M.map(m=>({n:m.n,v:m.v})),{n:'Giá trị ước tính (bình quân)',v:A.fv,fv:1}];
  const keyQ=A.total>=65?'g':A.total>=50?'y':'r',keyV=A.up==null?'y':A.up>=0?'g':A.up>=-.1?'y':'r';
  // bảng đối thủ
  const all=[A.self,...A.peers];let peerH='';
@@ -189,22 +188,23 @@ function reportHTML(A,S,mode){
  else peerH=`<div class="empty" style="margin-top:14px">${mode==='tool'?'Nhập đối thủ cùng ngành ở phần trên để so sánh.':'Chưa có đối thủ để so sánh.'}</div>`;
  const al=A.total>=80?'10–15%':A.total>=65?'7–10%':A.total>=50?'3–5%':'0–2%';
  const t2=Math.max(...vs,A.fv*1.12||0),stop=A.fv?Math.min(I.price||zl,zl)*.9:null,inZone=A.fv&&I.price&&I.price<=zh;
- const steps=A.fv&&A.total>=50?[`Đợt 1 (30% vốn dự kiến): ${inZone?'giá hiện tại '+vnd(I.price)+' đã trong vùng mua, có thể giải ngân':'chờ giá về vùng <mark>'+vnd(zl)+' – '+vnd(zh)+'</mark>'}.`,`Đợt 2 (30%): khi BCTC quý tiếp theo xác nhận LNST tiếp tục tăng và biên gộp giữ vững.`,`Đợt 3 (40%): khi giá vượt đỉnh gần nhất kèm khối lượng lớn, xác nhận xu hướng tăng.`,`Chốt lời từng phần quanh <mark>${vnd(A.fv)}</mark>, giữ phần còn lại hướng tới <mark>${vnd(t2)}</mark> nếu nền tảng tiếp tục cải thiện.`]:['Chưa giải ngân mới. Theo dõi và đánh giá lại khi điểm doanh nghiệp vượt 50 hoặc giá về vùng có biên an toàn.'];
+ const steps=A.fv&&A.total>=50?[`Đợt 1 (30% vốn dự kiến, theo thông số mô phỏng): ${inZone?'giá hiện tại '+vnd(I.price)+' đã nằm trong vùng giá có biên an toàn theo mô hình':'vùng giá có biên an toàn theo mô hình là <mark>'+vnd(zl)+' – '+vnd(zh)+'</mark>'}.`,`Đợt 2 (30%): mô hình tham chiếu khi BCTC quý tiếp theo cho thấy LNST tiếp tục tăng và biên gộp giữ vững.`,`Đợt 3 (40%): mô hình tham chiếu khi giá vượt đỉnh gần nhất kèm khối lượng lớn.`,`Các mốc chốt lời mô phỏng quanh <mark>${vnd(A.fv)}</mark> và <mark>${vnd(t2)}</mark> nếu số liệu tiếp tục cải thiện – đây là phép tính tham khảo, không phải khuyến nghị.`]:['Theo thông số hiện tại, mô hình chưa ghi nhận vùng giá có biên an toàn; bạn có thể cập nhật lại khi điểm doanh nghiệp hoặc giá thay đổi.'];
  return`
+${legalNoticeHTML()}
 <div class="hero band"><div class="wrap">
  <div class="hgrid">
   <div><div class="tick">${tk}</div><div class="cname">${esc([S.info.name,S.info.ind,S.info.ex].filter(Boolean).join(' · ')||'Nhập tên công ty và ngành')} · dữ liệu năm ${esc(L.y)}</div>
-   <div class="pricebox"><div><span>Giá hiện tại</span><strong>${vnd(I.price)}</strong></div><div><span>Giá trị hợp lý</span><strong>${vnd(A.fv)}</strong></div><div><span>Tiềm năng</span><strong class="${A.up==null?'':A.up>=0?'g':'r'}">${A.up==null?'—':sgn(A.up)+pc(A.up)}</strong></div></div>
+   <div class="pricebox"><div><span>Giá hiện tại</span><strong>${vnd(I.price)}</strong></div><div><span>Giá trị ước tính</span><strong>${vnd(A.fv)}</strong></div><div><span>Chênh lệch so với ước tính</span><strong class="${A.up==null?'':A.up>=0?'g':'r'}">${A.up==null?'—':sgn(A.up)+pc(A.up)}</strong></div></div>
    <div class="rec" style="background:${rc[1]}">${rc[0]}</div>
-   <p class="sum">${tk} đạt ${Math.round(A.total)}/100 điểm (${rt[0]}). ${A.up==null?'Nhập giá hiện tại để biết cổ phiếu đắt hay rẻ. ':`Giá hiện tại ${A.up>=0?'thấp hơn':'cao hơn'} giá trị hợp lý ${pc(Math.abs(A.up))}. `}${rc[2]}</p></div>
-  <div class="gauge">${gaugeSVG(A.total)}<div class="fvbar"><div class="tr"><div class="pin" style="left:${pinPos(A)}%"></div></div><div class="fvlab"><span>Rẻ</span><span>${vText(A)}</span><span>Đắt</span></div></div></div>
+   <p class="sum">Theo mô hình, ${tk} đạt ${Math.round(A.total)}/100 điểm về chất lượng tài chính (${rt[0]}). ${A.up==null?'Nhập giá hiện tại để so sánh với giá trị ước tính theo mô hình. ':''}${rc[2]} Đây là phép tính tự động, không phải khuyến nghị mua, bán hay nắm giữ.</p></div>
+  <div class="gauge">${gaugeSVG(A.total)}<div class="fvbar"><div class="tr"><div class="pin" style="left:${pinPos(A)}%"></div></div><div class="fvlab"><span>Thấp</span><span>${vText(A)}</span><span>Cao</span></div></div></div>
  </div>
  <div class="board">${bd.map(([l,v,k])=>`<div><span>${l}</span><b class="${k}">${esc(v)}</b></div>`).join('')}</div>
 </div></div>
 <div class="band"><div class="wrap"><h2>Ba điểm then chốt</h2>
  <div class="keys">
   <div class="key ${keyQ}"><span>Chất lượng doanh nghiệp</span><b>${Math.round(A.total)}/100 · ${rt[0]}</b><p>${ins.S[0]||'Chưa có điểm mạnh nổi bật.'}</p></div>
-  <div class="key ${keyV}"><span>Định giá</span><b>${vText(A)}</b><p>Giá trị hợp lý <mark>${vnd(A.fv)}</mark>; vùng mua an toàn ${A.fv?vnd(zl)+' – '+vnd(zh):'—'}.</p></div>
+  <div class="key ${keyV}"><span>Định giá</span><b>${vText(A)}</b><p>Giá trị ước tính <mark>${vnd(A.fv)}</mark>; vùng giá có biên an toàn theo mô hình ${A.fv?vnd(zl)+' – '+vnd(zh):'—'}.</p></div>
   <div class="key ${ins.W.length?'r':'g'}"><span>Rủi ro cần lưu ý nhất</span><b>${ins.W.length?ins.W.length+' cảnh báo':'Không có cảnh báo lớn'}</b><p>${ins.W[0]||'Các chỉ số an toàn tài chính đều ở mức tốt.'}</p></div>
  </div></div></div>
 <div class="band alt"><div class="wrap"><h2>Chấm điểm: ${Math.round(A.total)}/100 – ${rt[0]}</h2><p class="lead">Trọng số: tăng trưởng 20%, sinh lời 25%, sức khỏe tài chính 20%, dòng tiền 15%, định giá 20%.</p>
@@ -213,10 +213,10 @@ function reportHTML(A,S,mode){
   <div class="card"><h3>Piotroski F-Score</h3><div class="big ${A.pS>=7?'up':A.pS<=3?'dn':'rf'}" style="margin-top:8px">${A.pS}<span style="font-size:18px;color:var(--mute)">/${A.pN} tiêu chí đạt</span></div><ul class="pio">${A.pio.map(([t,v])=>`<li><span class="${v==null?'':v?'up':'dn'}">${v==null?'–':v?'✓':'✗'}</span><span>${t}</span></li>`).join('')}</ul></div>
   <div class="card"><h3>Altman Z''-Score</h3><div class="big ${zz[1]}" style="margin-top:8px">${nf(A.z,2)} <span style="font-size:18px">${zz[0]}</span></div><p class="hint" style="margin:8px 0 0">Trên 2,6 an toàn; 1,1–2,6 cần theo dõi; dưới 1,1 rủi ro cao. Không áp dụng cho ngân hàng, bảo hiểm.</p></div>
  </div></div></div></div>
-<div class="band"><div class="wrap"><h2>Giá trị hợp lý ${vnd(A.fv)}/cổ phiếu</h2><p class="lead">Bình quân 4 phương pháp: P/E 30%, DCF 30%, P/B 20%, Graham 20%. Vạch đỏ là giá hiện tại; vùng xanh là vùng mua có biên an toàn ${pc(I.mos,0)}.</p>
+<div class="band"><div class="wrap"><h2>Giá trị ước tính ${vnd(A.fv)}/cổ phiếu</h2><p class="lead">Bình quân 4 phương pháp: P/E 30%, DCF 30%, P/B 20%, Graham 20%. Vạch đỏ là giá hiện tại; vùng xanh là vùng giá có biên an toàn ${pc(I.mos,0)} theo mô hình.</p>
  ${vs.length?`<div class="ff"><div class="c">${rows.map(r=>`<div class="lb">${r.fv?'<b>'+r.n+'</b>':r.n}</div>`).join('')}</div><div class="c trk">${A.fv?`<div class="zone" style="left:${zl/mx*100}%;width:${(zh-zl)/mx*100}%"></div>`:''}${rows.map(r=>`<div><div class="bar${r.fv?' fv':''}" style="width:${r.v?r.v/mx*100:0}%"></div></div>`).join('')}${I.price?`<div class="pl" style="left:${I.price/mx*100}%"></div>`:''}</div><div class="c">${rows.map(r=>`<div class="v">${vnd(r.v)}</div>`).join('')}</div></div>
- <div class="legend"><span><i style="background:var(--up)"></i>Giá trị hợp lý</span><span><i style="background:var(--dn)"></i>Giá hiện tại</span><span><i style="background:var(--gbg);border:1px dashed var(--up)"></i>Vùng mua an toàn</span></div>`:'<div class="empty">Nhập số CP lưu hành, P/E và P/B ngành (hoặc đối thủ) để định giá.</div>'}
- <div class="kpi">${[['P/E hiện tại',nf(A.peNow,1)+' lần'],['P/B hiện tại',nf(A.pbNow,2)+' lần'],['PEG',nf(A.peg,2)],['Tỷ suất cổ tức',pc(A.dy)],['Vùng mua an toàn',A.fv?vnd(zl)+' – '+vnd(zh):'—']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+ <div class="legend"><span><i style="background:var(--up)"></i>Giá trị ước tính</span><span><i style="background:var(--dn)"></i>Giá hiện tại</span><span><i style="background:var(--gbg);border:1px dashed var(--up)"></i>Vùng giá có biên an toàn (mô hình)</span></div>`:'<div class="empty">Nhập số CP lưu hành, P/E và P/B ngành (hoặc đối thủ) để định giá.</div>'}
+ <div class="kpi">${[['P/E hiện tại',nf(A.peNow,1)+' lần'],['P/B hiện tại',nf(A.pbNow,2)+' lần'],['PEG',nf(A.peg,2)],['Tỷ suất cổ tức',pc(A.dy)],['Vùng giá có biên an toàn (mô hình)',A.fv?vnd(zl)+' – '+vnd(zh):'—']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
  <div class="scroll" style="margin-top:20px"><table class="stack"><thead><tr><th>Phương pháp</th><th style="text-align:left">Giả định</th><th>Trọng số</th><th>Giá trị/CP</th><th>So với giá</th></tr></thead><tbody>${A.M.map(m=>{const d=m.v&&I.price?m.v/I.price-1:null;return`<tr><td>${m.n}</td><td style="white-space:normal;text-align:left">${esc(m.v?m.a:'Không đủ dữ liệu hoặc giá trị âm')}</td><td>${pc(m.w,0)}</td><td><b>${vnd(m.v)}</b></td><td class="${d==null?'':d>=0?'g':'r'}">${d==null?'—':sgn(d)+pc(d)}</td></tr>`}).join('')}</tbody></table></div>
 </div></div>
 <div class="band alt"><div class="wrap"><h2>So sánh với đối thủ cùng ngành</h2>${A.cmp?`<p class="lead">${tk} vượt trung vị nhóm ở <mark>${A.beat}/${A.cmp}</mark> chỉ tiêu so sánh.</p>`:''}${peerH}</div></div>
@@ -225,10 +225,10 @@ function reportHTML(A,S,mode){
  <div class="card"><h3>Biên lợi nhuận và ROE</h3><div class="legend">${[['Biên gộp','var(--acc)','gm'],['Biên ròng','var(--up)','nm'],['ROE','var(--ref)','roe']].map(([n,c,k])=>`<span><i style="background:${c}"></i>${n} ${pc(L[k])}</span>`).join('')}</div><div class="fig"><svg data-c="lines"></svg></div></div></div>
  <div class="scroll card" style="margin-top:16px;padding:6px 12px"><table><thead><tr><th>Chỉ số</th>${A.R.map(r=>`<th>${esc(r.y)}</th>`).join('')}</tr></thead><tbody>${RT.map(([l,f,k])=>`<tr class="${k(L)?'flag':''}"><td>${l}</td>${A.R.map(r=>`<td class="${k(r)}">${f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
 </div></div>
-<div class="band alt"><div class="wrap"><h2>Khuyến nghị: ${rc[0]}</h2><p class="lead">${rc[2]} Khung đầu tư gợi ý 12–24 tháng, đánh giá lại sau mỗi kỳ BCTC quý.</p>
- <div class="plan">${[['Vùng mua an toàn',A.fv?vnd(zl)+' – '+vnd(zh):'—','hl'],['Mục tiêu 1 (giá trị hợp lý)',vnd(A.fv),''],['Mục tiêu 2',A.fv?vnd(t2):'—',''],['Ngưỡng cắt lỗ',vnd(stop),'hr'],['Tỷ trọng tối đa trong danh mục',al,'']].map(([l,v,k])=>`<div class="${k}"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
- <div class="cols" style="margin-top:18px"><div class="card"><h3 class="up">Điểm mạnh</h3><ul class="pts">${(ins.S.length?ins.S:['Chưa có điểm mạnh nổi bật.']).map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="card"><h3 class="dn">Điểm yếu và rủi ro</h3><ul class="pts">${(ins.W.length?ins.W:['Không phát hiện điểm yếu lớn từ số liệu đã nhập.']).map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
- <div class="card" style="margin-top:16px"><h3>Kế hoạch giải ngân gợi ý</h3><ol class="st">${steps.map(t=>`<li>${t}</li>`).join('')}</ol>${mode==='tool'?'<div class="btns"><a class="btn pri" href="#ke-hoach">Lập kế hoạch vốn chi tiết</a></div>':mode==='demo'?'<div class="btns"><button class="pri" data-open="reg">Đăng ký để lập kế hoạch cho vốn của bạn</button></div>':''}</div>
+<div class="band alt"><div class="wrap"><h2>Tổng hợp theo mô hình: ${rc[0]}</h2><p class="lead">${rc[2]} Khung thời gian mô phỏng 12–24 tháng, có thể cập nhật lại sau mỗi kỳ BCTC quý. Đây là phép tính tham khảo, không phải khuyến nghị đầu tư.</p>
+ <div class="plan">${[['Vùng giá có biên an toàn (mô hình)',A.fv?vnd(zl)+' – '+vnd(zh):'—','hl'],['Giá trị ước tính (mô hình)',vnd(A.fv),''],['Giá trị ước tính cao',A.fv?vnd(t2):'—',''],['Ngưỡng giới hạn rủi ro (bạn tự đặt)',vnd(stop),'hr'],['Tỷ trọng tối đa trong danh mục',al,'']].map(([l,v,k])=>`<div class="${k}"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+ <div class="cols" style="margin-top:18px"><div class="card"><h3 class="up">Điểm mạnh theo mô hình</h3><ul class="pts">${(ins.S.length?ins.S:['Chưa có điểm mạnh nổi bật.']).map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="card"><h3 class="dn">Điểm yếu và rủi ro theo mô hình</h3><ul class="pts">${(ins.W.length?ins.W:['Không phát hiện điểm yếu lớn từ số liệu đã nhập.']).map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
+ <div class="card" style="margin-top:16px"><h3>Mô phỏng giải ngân theo thông số</h3><ol class="st">${steps.map(t=>`<li>${t}</li>`).join('')}</ol>${mode==='tool'?'<div class="btns"><a class="btn pri" href="#ke-hoach">Xem mô phỏng quản lý vốn chi tiết</a></div>':mode==='demo'?'<div class="btns"><button class="pri" data-open="reg">Đăng ký để mô phỏng quản lý vốn của bạn</button></div>':''}</div>
 </div></div>`}
 const RO=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
 function bindCharts(root,A){root.querySelectorAll('svg[data-c]').forEach(s=>{s._A=A;RO.observe(s);draw(s)})}
@@ -367,10 +367,10 @@ const PIN=['p-ticker','p-price','p-fv','p-t2','p-score','p-cap','p-prof','p-risk
 const savePlanIn=()=>ls.set('hnd-plan',Object.fromEntries(PIN.map(k=>[k,$(k).value])));
 function renderPlan(){const g=k=>num($(k).value),tk=($('p-ticker').value||'').trim().toUpperCase(),ex=(TK[tk]||[])[2]||'HOSE';
  const P=g('p-price'),FV=g('p-fv'),sc0=g('p-score')??60,cap=g('p-cap'),prof=+$('p-prof').value,mos=(g('p-mos')??20)/100,fee=(g('p-fee')??.15)/100,tax=.001;
- const risk=(g('p-risk')??[1,2,3][prof])/100;$('pl-title').textContent='Kế hoạch đầu tư'+(tk?' '+tk:'');
+ const risk=(g('p-risk')??[1,2,3][prof])/100;$('pl-title').textContent='Mô phỏng quản lý vốn'+(tk?' '+tk:'');
  const out=$('plan-out');out.querySelectorAll('svg[data-c]').forEach(s=>RO.unobserve(s));
- if(!P||!FV){out.innerHTML='<div class="band"><div class="wrap"><div class="empty">Nhập giá hiện tại và giá trị hợp lý (hoặc bấm “Lấy lại từ kết quả phân tích”).</div></div></div>';return}
- if(!cap){out.innerHTML='<div class="band"><div class="wrap"><div class="empty">Nhập tổng vốn đầu tư của bạn để tính số cổ phiếu nên mua.</div></div></div>';return}
+ if(!P||!FV){out.innerHTML='<div class="band"><div class="wrap"><div class="empty">Nhập giá hiện tại và giá trị ước tính (hoặc bấm “Lấy lại từ kết quả phân tích”).</div></div></div>';return}
+ if(!cap){out.innerHTML='<div class="band"><div class="wrap"><div class="empty">Nhập tổng vốn đầu tư của bạn để mô hình tính số cổ phiếu.</div></div></div>';return}
  const zl=FV*(1-mos),zh=FV*(1-mos/2),inZ=P<=zh;
  const E=inZ?[P,P*.95,P*.9]:[zh,(zh+zl)/2,zl];const ent=E.map(p=>rTick(p,ex,-1)),W=[.3,.3,.4];
  const avgE=ent.reduce((s,p,i)=>s+p*W[i],0);let stop=g('p-stop');if(!stop||stop>=ent[2])stop=rTick(ent[2]*.92,ex,-1);
@@ -379,28 +379,28 @@ function renderPlan(){const g=k=>num($(k).value),tk=($('p-ticker').value||'').tr
  let tot=Math.floor(Math.min(byRisk,byW)/100)*100;const sh=W.map(w=>Math.floor(tot*w/100)*100);sh[2]=Math.max(0,tot-sh[0]-sh[1]);tot=sh.reduce((a,b)=>a+b,0);
  const cost=ent.reduce((s,p,i)=>s+p*sh[i],0),avgC=tot?cost/tot:avgE,costF=cost*(1+fee);
  const t2in=g('p-t2'),T1=rTick(FV,ex,1),T2=rTick(Math.max(t2in||FV*1.12,FV*1.05),ex,1),T3=rTick(Math.max(T2*1.08,FV*1.2),ex,1);
- const sells=[[T1,.3,'Mục tiêu 1 – giá trị hợp lý'],[T2,.4,'Mục tiêu 2 – định giá cao nhất'],[T3,.3,'Mục tiêu 3 – giữ theo xu hướng, dời cắt lỗ lên giá vốn']];
+ const sells=[[T1,.3,'Giá trị ước tính (mô hình)'],[T2,.4,'Giá trị ước tính cao'],[T3,.3,'Mốc 3 – theo xu hướng, dời ngưỡng giới hạn rủi ro lên giá vốn']];
  let left=tot;const SL=sells.map(([p,w,n],i)=>{const q=i===2?left:Math.floor(tot*w/100)*100;left-=q;const gross=q*(p-avgC),fees=q*p*(fee+tax)+q*avgC*fee;return{p,q,n,pl:gross-fees,pct:p/avgC-1}});
  const totPL=SL.reduce((s,x)=>s+x.pl,0),loss=tot*(avgC*(1+fee)-stop*(1-fee-tax)),be=avgC*(1+fee)/(1-fee-tax),rr=(T1-avgC)/(avgC-stop);
- const warn=sc0<50?'<p class="dn" style="font-weight:600">Điểm doanh nghiệp dưới 50: chỉ nên mua thăm dò hoặc đứng ngoài.</p>':!inZ&&P>FV?'<p class="dn" style="font-weight:600">Giá hiện tại đã cao hơn giá trị hợp lý – các đợt mua bên dưới là lệnh chờ, chưa nên mua đuổi.</p>':'';
- const L=[{p:T3,n:'Mục tiêu 3',c:'var(--up)'},{p:T2,n:'Mục tiêu 2',c:'var(--up)'},{p:T1,n:'Mục tiêu 1',c:'var(--up)'},{p:P,n:'Giá hiện tại',c:'var(--ink)'},...ent.map((p,i)=>({p,n:'Mua đợt '+(i+1),c:'var(--ref)'})),{p:stop,n:'Cắt lỗ',c:'var(--dn)'}];
- out.innerHTML=`<div class="hero band"><div class="wrap hgrid"><div>
-  <div class="cname">Khuyến nghị phân bổ cho vốn ${vnd(cap)}</div>
+ const warn=sc0<50?'<p class="dn" style="font-weight:600">Điểm doanh nghiệp dưới 50 theo mô hình – đây chỉ là phép tính tham khảo, không phải khuyến nghị mua hay bán.</p>':!inZ&&P>FV?'<p class="dn" style="font-weight:600">Giá hiện tại đã cao hơn giá trị ước tính theo mô hình – các mốc giá bên dưới chỉ là lệnh chờ mô phỏng, không phải khuyến nghị.</p>':'';
+ const L=[{p:T3,n:'Mốc 3',c:'var(--up)'},{p:T2,n:'Giá trị ước tính cao',c:'var(--up)'},{p:T1,n:'Giá trị ước tính',c:'var(--up)'},{p:P,n:'Giá hiện tại',c:'var(--ink)'},...ent.map((p,i)=>({p,n:'Đợt '+(i+1),c:'var(--ref)'})),{p:stop,n:'Ngưỡng giới hạn rủi ro',c:'var(--dn)'}];
+ out.innerHTML=`${legalNoticeHTML()}<div class="hero band"><div class="wrap hgrid"><div>
+  <div class="cname">Mô phỏng phân bổ cho vốn ${vnd(cap)}</div>
   <div class="tick" style="font-size:clamp(40px,6vw,64px)">${nf(tot)} CP</div>
-  <p class="sum">Tổng giải ngân tối đa <b>${vnd(costF)}</b> (${pc(costF/cap)} vốn), giá vốn bình quân dự kiến <b>${vnd(avgC)}</b>. Nếu chạm cắt lỗ, khoản lỗ tối đa khoảng <b>${vnd(loss)}</b> (${pc(loss/cap)} vốn).</p>
-  <div class="pricebox"><div><span>Tỷ lệ lợi nhuận/rủi ro (tới MT1)</span><strong class="${rr>=2?'g':rr>=1?'y':'r'}">${isFinite(rr)?nf(rr,1)+' : 1':'—'}</strong></div><div><span>Lợi nhuận kỳ vọng nếu đạt cả 3 mục tiêu</span><strong class="g">${vnd(totPL)}</strong></div><div><span>Giá hòa vốn sau phí, thuế</span><strong>${vnd(be)}</strong></div></div>
+  <p class="sum">Tổng giải ngân tối đa <b>${vnd(costF)}</b> (${pc(costF/cap)} vốn), giá vốn bình quân dự kiến <b>${vnd(avgC)}</b>. Nếu chạm ngưỡng giới hạn rủi ro, khoản lỗ tối đa khoảng <b>${vnd(loss)}</b> (${pc(loss/cap)} vốn).</p>
+  <div class="pricebox"><div><span>Tỷ lệ lợi nhuận/rủi ro mô phỏng (tới mốc giá trị ước tính)</span><strong class="${rr>=2?'g':rr>=1?'y':'r'}">${isFinite(rr)?nf(rr,1)+' : 1':'—'}</strong></div><div><span>Lợi nhuận mô phỏng nếu đạt cả 3 mốc giá</span><strong class="g">${vnd(totPL)}</strong></div><div><span>Giá hòa vốn sau phí, thuế</span><strong>${vnd(be)}</strong></div></div>
   </div><div class="gauge"><div class="ladder fig" style="min-height:360px"><svg data-c="ladder"></svg></div></div></div></div>
  <div class="band"><div class="wrap">${warn}
-  <div class="cols"><div><h3>Giải ngân theo 3 đợt</h3><div class="scroll"><table class="stack"><thead><tr><th>Đợt</th><th>Điều kiện</th><th>Giá đặt mua</th><th>Số CP</th><th>Số tiền</th></tr></thead><tbody>
-   ${ent.map((p,i)=>`<tr><td><b>Đợt ${i+1}</b> (${W[i]*100}%)</td><td style="white-space:normal;text-align:left">${i===0?(inZ?'Mua tại giá hiện tại':'Lệnh chờ ở cận trên vùng mua'):i===1?'Khi giá điều chỉnh / BCTC quý xác nhận tăng trưởng':'Ở cận dưới vùng an toàn'}</td><td>${vnd(p)}</td><td>${nf(sh[i])}</td><td>${vnd(p*sh[i])}</td></tr>`).join('')}
+  <div class="cols"><div><h3>Mô phỏng giải ngân theo 3 đợt</h3><div class="scroll"><table class="stack"><thead><tr><th>Đợt</th><th>Điều kiện</th><th>Giá đặt mua</th><th>Số CP</th><th>Số tiền</th></tr></thead><tbody>
+   ${ent.map((p,i)=>`<tr><td><b>Đợt ${i+1}</b> (${W[i]*100}%)</td><td style="white-space:normal;text-align:left">${i===0?(inZ?'Tại giá hiện tại':'Lệnh chờ ở cận trên vùng giá có biên an toàn theo mô hình'):i===1?'Khi giá điều chỉnh / BCTC quý xác nhận tăng trưởng':'Ở cận dưới vùng an toàn'}</td><td>${vnd(p)}</td><td>${nf(sh[i])}</td><td>${vnd(p*sh[i])}</td></tr>`).join('')}
    <tr class="flag"><td>Tổng</td><td></td><td>${vnd(avgC)}</td><td>${nf(tot)}</td><td>${vnd(cost)}</td></tr></tbody></table></div></div>
-  <div><h3>Chốt lời từng phần</h3><div class="scroll"><table class="stack"><thead><tr><th>Mục tiêu</th><th>Giá bán</th><th>Số CP bán</th><th>Lãi dự kiến</th><th>So với giá vốn</th></tr></thead><tbody>
+  <div><h3>Chốt lời mô phỏng từng phần</h3><div class="scroll"><table class="stack"><thead><tr><th>Mốc giá</th><th>Giá bán</th><th>Số CP bán</th><th>Lãi mô phỏng</th><th>So với giá vốn</th></tr></thead><tbody>
    ${SL.map(x=>`<tr><td style="white-space:normal">${x.n}</td><td><b>${vnd(x.p)}</b></td><td>${nf(x.q)}</td><td class="g">${vnd(x.pl)}</td><td>${sgn(x.pct)}${pc(x.pct)}</td></tr>`).join('')}
-   <tr><td>Cắt lỗ</td><td class="r">${vnd(stop)}</td><td>${nf(tot)}</td><td class="r">−${vnd(loss)}</td><td>${pc(stop/avgC-1)}</td></tr></tbody></table></div></div></div>
-  <div class="plan">${[['Tỷ trọng tối đa theo chất lượng DN',pc(wCap,0)+' vốn','hl'],['Rủi ro tối đa mỗi lệnh',pc(risk,1)+' vốn',''],['Bước giá áp dụng ('+ex+')',nf(tickStep(P,ex))+' đ',''],['Thời gian nắm giữ gợi ý','12–24 tháng','']].map(([l,v,k])=>`<div class="${k}"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
-  <div class="cols" style="margin-top:18px"><div class="card"><h3>Nguyên tắc kỷ luật</h3><ul class="pts"><li>Không mua quá tỷ trọng <mark>${pc(wCap,0)}</mark> vốn cho một mã.</li><li>Đặt lệnh cắt lỗ ngay sau khi mua; không dời cắt lỗ xuống thấp hơn <mark>${vnd(stop)}</mark>.</li><li>Khi đạt mục tiêu 1, dời cắt lỗ phần còn lại lên giá vốn <mark>${vnd(avgC)}</mark>.</li><li>Không dùng margin khi điểm doanh nghiệp dưới 65.</li></ul></div>
-  <div class="card"><h3>Khi nào xem lại kế hoạch</h3><ul class="pts"><li>Sau mỗi kỳ BCTC quý: cập nhật số liệu ở tab Phân tích.</li><li>LNST giảm trên 20% hai quý liên tiếp: bán, luận điểm đầu tư đã sai.</li><li>Giá tăng nhanh vượt mục tiêu 2 trong dưới 3 tháng: chốt lời mạnh hơn kế hoạch.</li></ul></div></div>
-  <p class="hint">Số cổ phiếu làm tròn theo lô 100; giá làm tròn theo bước giá sàn ${ex}. Phí giao dịch ${pc(fee,2)}/chiều, thuế bán 0,1%. Đây là kế hoạch tham khảo, không phải lời khuyên đầu tư.</p>
+   <tr><td>Ngưỡng giới hạn rủi ro</td><td class="r">${vnd(stop)}</td><td>${nf(tot)}</td><td class="r">−${vnd(loss)}</td><td>${pc(stop/avgC-1)}</td></tr></tbody></table></div></div></div>
+  <div class="plan">${[['Tỷ trọng tối đa theo chất lượng DN (mô hình)',pc(wCap,0)+' vốn','hl'],['Rủi ro tối đa mỗi lệnh (bạn tự đặt)',pc(risk,1)+' vốn',''],['Bước giá áp dụng ('+ex+')',nf(tickStep(P,ex))+' đ',''],['Khung thời gian mô phỏng','12–24 tháng','']].map(([l,v,k])=>`<div class="${k}"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+  <div class="cols" style="margin-top:18px"><div class="card"><h3>Ghi chú mô hình</h3><ul class="pts"><li>Tỷ trọng tối đa theo mô hình cho một mã: <mark>${pc(wCap,0)}</mark> vốn.</li><li>Ngưỡng giới hạn rủi ro do bạn tự đặt (hoặc mô hình tự tính): <mark>${vnd(stop)}</mark> – bạn có thể điều chỉnh thông số này bất cứ lúc nào.</li><li>Khi đạt mốc giá đầu tiên, mô hình tham chiếu dời ngưỡng giới hạn rủi ro của phần còn lại lên giá vốn <mark>${vnd(avgC)}</mark>; bạn tự quyết định có áp dụng hay không.</li><li>Đây là bảng tính tham khảo dựa trên thông số bạn nhập, không phải lời khuyên đầu tư.</li></ul></div>
+  <div class="card"><h3>Khi nào nên cập nhật lại mô phỏng</h3><ul class="pts"><li>Sau mỗi kỳ BCTC quý: cập nhật số liệu ở tab Phân tích.</li><li>LNST giảm trên 20% hai quý liên tiếp: giả định ban đầu của mô hình có thể không còn đúng, bạn tự xem xét lại thông số.</li><li>Giá tăng nhanh vượt mốc giá thứ hai trong dưới 3 tháng: bạn có thể cân nhắc cập nhật lại mô phỏng.</li></ul></div></div>
+  <p class="hint">Số cổ phiếu làm tròn theo lô 100; giá làm tròn theo bước giá sàn ${ex}. Phí giao dịch ${pc(fee,2)}/chiều, thuế bán 0,1%. Đây là bảng tính mô phỏng dựa trên thông số bạn nhập, không phải lời khuyên đầu tư; bạn tự chịu trách nhiệm với quyết định của mình.</p>
  </div></div>`;
  const s=out.querySelector('svg[data-c="ladder"]');s._A={L};RO.observe(s);draw(s)}
 function drawLadder(s,W,H){const L=s._A.L.slice().sort((a,b)=>b.p-a.p),mx=L[0].p*1.03,mn=L[L.length-1].p*.97,pt=16,pb=16,y=v=>pt+(H-pt-pb)*(mx-v)/(mx-mn);
@@ -435,36 +435,29 @@ const unlocked=()=>!!ME||ADMIN;
 async function loadMe(){const r=await api('/api/me',{method:'GET'});ME=r.authenticated?{name:r.name,email:r.email}:null;return r}
 function renderAuth(){const a=$('auth');
  if(ADMIN)a.innerHTML='<span class="who">Quản trị viên</span><button id="b-aout">Thoát quản trị</button>';
- else if(ME)a.innerHTML=`<span class="who">Xin chào, ${esc(ME.name||ME.email)}</span><button id="b-out">Đăng xuất</button>`;
+ else if(ME)a.innerHTML=`<span class="who">Xin chào, ${esc(ME.name||ME.email)}</span><button id="b-del">Xóa tài khoản</button><button id="b-out">Đăng xuất</button>`;
  else a.innerHTML='<button data-open="login">Đăng nhập</button><button class="pri" data-open="reg">Đăng ký</button>';
  const ao=$('b-aout');if(ao)ao.onclick=async()=>{await api('/api/admin/logout');ADMIN=false;toast('Đã thoát quản trị');refreshGate();location.hash='#trang-chu'};
  const o=$('b-out');if(o)o.onclick=async()=>{await api('/api/logout');ME=null;toast('Bạn đã đăng xuất');refreshGate()};
+ const d=$('b-del');if(d)d.onclick=()=>openModal('delete');
  $('nav-admin').hidden=!ADMIN}
-function refreshGate(){const u=unlocked();document.querySelectorAll('.gate').forEach(g=>{const unl=g.parentElement.querySelector('.unl');unl.hidden=!u;g.innerHTML=u?'':`<div class="band"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h2 style="margin-top:12px">Tính năng dành cho thành viên</h2><p class="lead" style="margin-inline:auto">Đăng ký thông tin và nhập mã kích hoạt do HanaDollars cấp để dùng tab Phân tích và Kế hoạch đầu tư.</p><div class="btns" style="justify-content:center"><button class="pri" data-open="reg">Đăng ký</button><button data-open="login">Tôi đã có tài khoản – Đăng nhập</button><a class="btn" href="#demo">Xem demo</a></div></div></div>`});
+function refreshGate(){const u=unlocked();document.querySelectorAll('.gate').forEach(g=>{const unl=g.parentElement.querySelector('.unl');unl.hidden=!u;g.innerHTML=u?'':`<div class="band"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h2 style="margin-top:12px">Tính năng dành cho thành viên</h2><p class="lead" style="margin-inline:auto">Đăng ký thông tin và nhập mã kích hoạt do HanaDollars cấp để dùng tab Phân tích và Mô phỏng quản lý vốn.</p><div class="btns" style="justify-content:center"><button class="pri" data-open="reg">Đăng ký</button><button data-open="login">Tôi đã có tài khoản – Đăng nhập</button><a class="btn" href="#demo">Xem demo</a></div></div></div>`});
  renderAuth();if(u&&!refreshGate.done){refreshGate.done=1;renderInputs();renderTool()}}
-const BRK=DATA.brokers.map(b=>b[0]);
-const PLEDGE='HanaDollars cam kết bảo mật thông tin của bạn: chỉ dùng để xác minh tài khoản và hỗ trợ bạn sử dụng công cụ; không bán, không chia sẻ cho bên thứ ba; chỉ quản trị viên HanaDollars được xem; bạn có thể yêu cầu chỉnh sửa hoặc xóa thông tin bất cứ lúc nào.';
+const PLEDGE='HanaDollars cam kết bảo mật thông tin của bạn: chỉ dùng để xác minh tài khoản và hỗ trợ bạn sử dụng công cụ; không bán, không chia sẻ cho bên thứ ba; chỉ quản trị viên HanaDollars được xem; bạn có thể yêu cầu chỉnh sửa hoặc xóa thông tin bất cứ lúc nào. Xem <a href="#chinh-sach-bao-mat">Chính sách bảo mật</a> để biết chi tiết.';
 function openModal(kind){const b=$('m-body');$('ov').hidden=false;
- if(kind==='reg'){const r=ls.get('hnd-reg')||{};b.innerHTML=`<h2 id="m-title">Đăng ký sử dụng</h2><p class="hint">Điền đầy đủ thông tin và đặt mật khẩu. Hệ thống sẽ tạo tài khoản và gửi mã kích hoạt tới email của bạn.</p>
+ if(kind==='reg'){const r=ls.get('hnd-reg')||{};b.innerHTML=`<h2 id="m-title">Đăng ký sử dụng</h2><p class="hint">Điền thông tin và đặt mật khẩu. Hệ thống sẽ tạo tài khoản và gửi mã kích hoạt tới email của bạn.</p>
   <form id="f-reg" novalidate><div class="igrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
   <label class="f">Họ và tên *<input name="name" autocomplete="name" value="${esc(r.name||'')}" required></label>
-  <label class="f">Ngày sinh *<input name="dob" type="date" value="${esc(r.dob||'')}" required></label>
   <label class="f">Email *<input name="email" type="email" autocomplete="email" value="${esc(r.email||'')}" required></label>
-  <label class="f">Số điện thoại *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(r.phone||'')}" required></label>
-  <label class="f">Tỉnh/Thành phố đang sống *<input name="city" value="${esc(r.city||'')}" required></label>
-  <label class="f">Địa chỉ hiện tại *<input name="addr" autocomplete="street-address" value="${esc(r.addr||'')}" required></label>
-  <label class="f">Đã có tài khoản chứng khoán? *<select name="has"><option value="">Chọn</option><option value="no" ${r.has==='no'?'selected':''}>Chưa có</option><option value="yes" ${r.has==='yes'?'selected':''}>Đã có</option></select></label>
-  <label class="f acct">Đã mở được bao lâu?<select name="dur"><option value="">Chọn</option>${['Dưới 6 tháng','6–12 tháng','1–3 năm','3–5 năm','Trên 5 năm'].map(o=>`<option ${r.dur===o?'selected':''}>${o}</option>`).join('')}</select></label>
-  <label class="f acct">Mở tại công ty chứng khoán nào?<select name="brk"><option value="">Chọn</option>${BRK.map(o=>`<option ${r.brk===o?'selected':''}>${esc(o)}</option>`).join('')}<option ${r.brk==='Khác'?'selected':''}>Khác</option></select></label>
-  <label class="f acct">Tên công ty khác (nếu chọn Khác)<input name="brk2" value="${esc(r.brk2||'')}"></label>
+  <label class="f">Số điện thoại (không bắt buộc)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(r.phone||'')}"></label>
   <label class="f">Mật khẩu * (ít nhất 8 ký tự)<input name="password" type="password" autocomplete="new-password" required></label>
   <label class="f">Nhập lại mật khẩu *<input name="password2" type="password" autocomplete="new-password" required></label></div>
   <div class="pledge"><b>Cam kết bảo mật thông tin.</b> ${PLEDGE}</div>
   <label class="chk"><input type="checkbox" name="ok" ${r.ok?'checked':''}> <span>Tôi đồng ý cung cấp thông tin trên cho HanaDollars để đăng ký và nhận hỗ trợ sử dụng công cụ, theo cam kết bảo mật ở trên.</span></label>
   <p class="err" id="r-err"></p><div class="btns"><button class="pri" type="submit">Gửi đăng ký</button><button type="button" data-open="login">Tôi đã có tài khoản</button></div></form>`;
-  const f=$('f-reg'),E=f.elements,tog=()=>f.querySelectorAll('.acct').forEach(x=>x.hidden=E.namedItem('has').value!=='yes');E.namedItem('has').onchange=tog;tog();
+  const f=$('f-reg'),E=f.elements;
   f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));v.ok=!!E.namedItem('ok').checked;const err=regErr(v);$('r-err').textContent=err;if(err)return;
-   ls.set('hnd-reg',{name:v.name,dob:v.dob,email:v.email,phone:v.phone,city:v.city,addr:v.addr,has:v.has,dur:v.dur,brk:v.brk,brk2:v.brk2,ok:v.ok});
+   ls.set('hnd-reg',{name:v.name,email:v.email,phone:v.phone,ok:v.ok});
    const btn=f.querySelector('button[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Đang gửi…';
    const res=await api('/api/register',{body:v});btn.disabled=false;btn.textContent=old;
    if(!res.ok){$('r-err').textContent=res.msg||'Không thể đăng ký, vui lòng thử lại';return}
@@ -482,10 +475,19 @@ function openModal(kind){const b=$('m-body');$('ov').hidden=false;
     $('l-resend').onclick=async()=>{$('l-resend').disabled=true;const rr=await api('/api/resend-code',{body:{email,password}});$('l-resend').disabled=false;toast(rr.ok?'Đã gửi mã mới tới email của bạn':(rr.msg||'Không gửi được mã, thử lại sau'))};
     return}
    if(!r2.ok){$('l-err').textContent=r2.msg||'Đăng nhập không thành công';return}
-   ME={name:r2.name,email:r2.email};ls.set('hnd-reg',Object.assign(ls.get('hnd-reg')||{},{email}));closeModal();toast('Đăng nhập thành công');refreshGate();if(['trang-chu','demo'].includes(cur))location.hash='#phan-tich'}}}
-function regErr(v){if(!v.name||v.name.trim().split(/\s+/).length<2)return'Vui lòng nhập đầy đủ họ và tên';if(!v.dob)return'Vui lòng nhập ngày sinh';const age=(Date.now()-new Date(v.dob))/31557600000;if(!(age>=18&&age<100))return'Dịch vụ dành cho người từ 18 tuổi trở lên – kiểm tra lại ngày sinh';
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email||''))return'Email chưa hợp lệ';if(!/^(0|\+84)(3|5|7|8|9)\d{8}$/.test((v.phone||'').replace(/[\s.-]/g,'')))return'Số điện thoại chưa hợp lệ (VD: 0912345678)';
- if(!v.city||!v.addr)return'Vui lòng nhập nơi ở hiện tại';if(!v.has)return'Cho biết bạn đã có tài khoản chứng khoán chưa';if(v.has==='yes'&&(!v.dur||!v.brk||(v.brk==='Khác'&&!v.brk2)))return'Cho biết thời gian mở và công ty chứng khoán của bạn';if(!v.ok)return'Bạn cần đồng ý với điều khoản cung cấp thông tin';
+   ME={name:r2.name,email:r2.email};ls.set('hnd-reg',Object.assign(ls.get('hnd-reg')||{},{email}));closeModal();toast('Đăng nhập thành công');refreshGate();if(['trang-chu','demo'].includes(cur))location.hash='#phan-tich'}}
+ else if(kind==='delete'){b.innerHTML=`<h2 id="m-title">Xóa tài khoản</h2><p class="hint">Nhập mật khẩu để xác nhận xóa vĩnh viễn tài khoản và dữ liệu cá nhân của bạn khỏi hệ thống. Hành động này không thể hoàn tác.</p>
+  <form id="f-del" novalidate><label class="f">Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="d-err"></p><div class="btns"><button class="pri" type="submit" style="background:var(--dn);border-color:transparent">Xóa tài khoản vĩnh viễn</button></div></form>`;
+  $('f-del').onsubmit=async e=>{e.preventDefault();const password=e.target.elements.password.value;
+   const btn=e.target.querySelector('button[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Đang xóa…';
+   const rr=await api('/api/delete-account',{body:{password}});btn.disabled=false;btn.textContent=old;
+   if(!rr.ok){$('d-err').textContent=rr.msg||'Không thể xóa tài khoản';return}
+   ME=null;closeModal();toast('Tài khoản đã được xóa');refreshGate();location.hash='#trang-chu'}}}
+function regErr(v){if(!v.name||v.name.trim().split(/\s+/).length<2)return'Vui lòng nhập đầy đủ họ và tên';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email||''))return'Email chưa hợp lệ';
+ if(v.phone&&!/^(0|\+84)(3|5|7|8|9)\d{8}$/.test(String(v.phone).replace(/[\s.-]/g,'')))return'Số điện thoại chưa hợp lệ (VD: 0912345678)';
+ if(!v.ok)return'Bạn cần đồng ý với điều khoản cung cấp thông tin';
  if(!v.password||v.password.length<8)return'Mật khẩu cần ít nhất 8 ký tự';if(v.password!==v.password2)return'Nhập lại mật khẩu chưa khớp';return''}
 function regDone(email){$('m-body').innerHTML=`<h2 id="m-title">Đăng ký thành công!</h2><p>Mã kích hoạt đã gửi tới email <b>${esc(email)}</b> (kiểm tra cả hộp thư Spam/Quảng cáo).</p><p class="hint">Mở email để lấy mã kích hoạt, sau đó bấm “Đăng nhập” và nhập email, mật khẩu cùng mã kích hoạt.</p><div class="btns"><button class="pri" data-open="login">Đăng nhập ngay</button></div>`}
 const closeModal=()=>{$('ov').hidden=true};
@@ -507,9 +509,9 @@ async function renderAdmin(){const el=$('admin');
  <div class="igrid"><label class="f">Tìm theo tên, email, điện thoại<input id="adm-q" value="${esc(ADMIN_Q)}"></label></div>
  <div class="btns" style="margin-top:10px"><a class="btn" href="/api/admin/export" target="_blank" rel="noopener">Xuất CSV</a><button id="adm-out">Thoát quản trị</button></div>
  <h3 style="margin-top:26px">Khách hàng (${list.length})</h3>
- <div class="scroll card" style="padding:6px 12px"><table class="stack"><thead><tr><th>Ngày đăng ký</th><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Nơi ở</th><th>TK chứng khoán</th><th>Trạng thái</th><th>Hoạt động cuối</th><th></th></tr></thead><tbody>${
-  list.map(c=>{const st=STLABEL[c.status]||['—',''];const acct=c.has_account?`Đã có (${c.account_duration||''}) tại ${c.broker||''}`:'Chưa có';
-   return`<tr><td>${esc(new Date(c.created_at).toLocaleDateString('vi-VN'))}</td><td style="text-align:left">${esc(c.full_name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone||'')}</td><td style="white-space:normal;text-align:left">${esc([c.address,c.city].filter(Boolean).join(', '))}</td><td style="white-space:normal;text-align:left">${esc(acct)}</td><td><span class="chip ${st[1]}">${st[0]}</span></td><td>${c.last_active_at?esc(new Date(c.last_active_at).toLocaleDateString('vi-VN')):'—'}</td><td><button data-resend="${esc(c.email)}">Gửi lại mã</button></td></tr>`}).join('')||'<tr><td colspan="9" class="hint">Chưa có khách hàng.</td></tr>'
+ <div class="scroll card" style="padding:6px 12px"><table class="stack"><thead><tr><th>Ngày đăng ký</th><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Trạng thái</th><th>Hoạt động cuối</th><th></th></tr></thead><tbody>${
+  list.map(c=>{const st=STLABEL[c.status]||['—',''];
+   return`<tr><td>${esc(new Date(c.created_at).toLocaleDateString('vi-VN'))}</td><td style="text-align:left">${esc(c.full_name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone||'—')}</td><td><span class="chip ${st[1]}">${st[0]}</span></td><td>${c.last_active_at?esc(new Date(c.last_active_at).toLocaleDateString('vi-VN')):'—'}</td><td><button data-resend="${esc(c.email)}">Gửi lại mã</button></td></tr>`}).join('')||'<tr><td colspan="7" class="hint">Chưa có khách hàng.</td></tr>'
  }</tbody></table></div>`;
  $('adm-q').onchange=()=>{ADMIN_Q=$('adm-q').value.trim();renderAdmin()};
  $('adm-out').onclick=async()=>{await api('/api/admin/logout');ADMIN=false;toast('Đã thoát quản trị');renderAuth();location.hash='#trang-chu'};
@@ -535,8 +537,8 @@ function isoSVG(dark){const OX=300,OY=330,W=260,Dd=260,P=(x,y,z)=>[(x-y)*.866+OX
  return`<svg class="iso" viewBox="0 0 800 640" role="img" aria-label="Ba lớp của công cụ: báo cáo tài chính, phân tích chấm điểm, định giá và kế hoạch">${s}</svg>`}
 const HW=[{l:'Đọc',w:'đọc.',t:'Đọc báo cáo tự động',d:'Tải nhiều file BCTC PDF, Word, Excel cùng lúc. Doanh thu, lợi nhuận, tài sản, nợ vay, dòng tiền được nhận diện theo từng năm.',c:'#063b44'},
  {l:'Chấm điểm',w:'chấm điểm.',t:'Chấm điểm 5 trụ cột',d:'Tăng trưởng, sinh lời, sức khỏe tài chính, dòng tiền và định giá, kèm Piotroski F-Score và Altman Z-Score.',c:'#073d2f'},
- {l:'Định giá',w:'định giá.',t:'Giá trị hợp lý của cổ phiếu',d:'P/E, P/B so sánh ngành, chiết khấu dòng tiền DCF và công thức Graham cho biết giá hiện tại rẻ, hợp lý hay đắt.',c:'#3a2c06'},
- {l:'Hành động',w:'hành động.',t:'Kế hoạch vốn và chốt lời',d:'Số cổ phiếu nên mua, 3 đợt giải ngân, giá cắt lỗ và các mức chốt lời được tính sẵn cho số vốn của bạn.',c:'#2a0c3a'}];
+ {l:'Định giá',w:'định giá.',t:'Giá trị ước tính của cổ phiếu',d:'P/E, P/B so sánh ngành, chiết khấu dòng tiền DCF và công thức Graham cho biết giá hiện tại thấp hơn, gần bằng hay cao hơn giá trị ước tính theo mô hình.',c:'#3a2c06'},
+ {l:'Mô phỏng',w:'mô phỏng.',t:'Mô phỏng quản lý vốn',d:'Số cổ phiếu theo thông số bạn nhập, các đợt giải ngân giả định, ngưỡng giới hạn rủi ro bạn tự đặt và các mức chốt lời mô phỏng – bảng tính tham khảo, không phải khuyến nghị.',c:'#2a0c3a'}];
 const WHAT_IMG=['/assets/img/what-1-doc.webp','/assets/img/what-2-score.webp','/assets/img/what-3-value.webp','/assets/img/what-4-plan.webp'];
 function motif(i,c){SEED=11+i*97;let s=`<defs><radialGradient id="mg${i}" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#04080b"/></radialGradient></defs><rect width="1600" height="900" fill="url(#mg${i})" fill-opacity=".55"/>`;const st='rgba(0,229,255,.32)';
  if(i===0)for(let k=0;k<26;k++){const x=rnd()*1600,y=rnd()*900,r=-25+rnd()*50,sz=60+rnd()*110;s+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r.toFixed(0)})" opacity="${(.25+rnd()*.6).toFixed(2)}"><rect width="${sz}" height="${sz*1.3}" rx="6" fill="rgba(255,255,255,.04)" stroke="${st}"/>${[.18,.32,.44,.56,.68].map((f,j)=>`<line x1="${sz*.12}" x2="${sz*(j?.6+rnd()*.25:.8)}" y1="${sz*1.3*f}" y2="${sz*1.3*f}" stroke="${j?'rgba(255,255,255,.3)':'#00e5ff'}" stroke-width="${j?2:3}"/>`).join('')}</g>`}
@@ -544,7 +546,7 @@ function motif(i,c){SEED=11+i*97;let s=`<defs><radialGradient id="mg${i}" cx="50
  if(i===2){const v=[1150,640,980,1060,900];v.forEach((w,j)=>s+=`<rect x="220" y="${180+j*120}" width="${w}" height="56" rx="10" fill="${j===4?'rgba(61,220,132,.35)':'rgba(0,229,255,.16)'}" stroke="${j===4?'#3ddc84':st}"/>`);s+=`<rect x="760" y="140" width="210" height="640" fill="rgba(61,220,132,.08)" stroke="#3ddc84" stroke-dasharray="10 10"/><line x1="1010" x2="1010" y1="120" y2="800" stroke="#ff6b57" stroke-width="6"/>`}
  if(i===3){let d='M80 760',y=760;for(let x=80;x<=1540;x+=40){y=Math.max(140,Math.min(800,y-8+(rnd()-.42)*60));d+=` L${x} ${y.toFixed(0)}`}[[200,'#3ddc84'],[300,'#3ddc84'],[420,'#3ddc84'],[560,'#ffd34a'],[640,'#ffd34a'],[780,'#ff6b57']].forEach(([yy,col])=>s+=`<line x1="0" x2="1600" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="2" stroke-dasharray="14 12" opacity=".55"/>`);s+=`<path d="${d}" stroke="#00e5ff" stroke-width="5" fill="none" opacity=".75"/>`}
  return`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`}
-const HP=[{t:'Tăng trưởng',d:'Tốc độ tăng doanh thu, lợi nhuận bình quân nhiều năm và mức độ đều đặn của tăng trưởng. Trọng số 20%.'},{t:'Khả năng sinh lời',d:'ROE, ROA và biên lợi nhuận ròng cho thấy doanh nghiệp dùng vốn của cổ đông hiệu quả đến đâu. Trọng số 25%.'},{t:'Sức khỏe tài chính',d:'Vay nợ trên vốn chủ, khả năng thanh toán, khả năng trả lãi vay và Altman Z-Score. Trọng số 20%.'},{t:'Dòng tiền',d:'Lợi nhuận có thực sự về thành tiền không: dòng tiền kinh doanh so với LNST và dòng tiền tự do. Trọng số 15%.'},{t:'Định giá',d:'Giá hiện tại so với giá trị hợp lý từ 4 phương pháp định giá. Trọng số 20%.'}];
+const HP=[{t:'Tăng trưởng',d:'Tốc độ tăng doanh thu, lợi nhuận bình quân nhiều năm và mức độ đều đặn của tăng trưởng. Trọng số 20%.'},{t:'Khả năng sinh lời',d:'ROE, ROA và biên lợi nhuận ròng cho thấy doanh nghiệp dùng vốn của cổ đông hiệu quả đến đâu. Trọng số 25%.'},{t:'Sức khỏe tài chính',d:'Vay nợ trên vốn chủ, khả năng thanh toán, khả năng trả lãi vay và Altman Z-Score. Trọng số 20%.'},{t:'Dòng tiền',d:'Lợi nhuận có thực sự về thành tiền không: dòng tiền kinh doanh so với LNST và dòng tiền tự do. Trọng số 15%.'},{t:'Định giá',d:'Giá hiện tại so với giá trị ước tính từ 4 phương pháp định giá. Trọng số 20%.'}];
 const CARD_IMG=['/assets/img/card-1-growth.webp','/assets/img/card-2-profit.webp','/assets/img/card-3-health.webp','/assets/img/card-4-cashflow.webp','/assets/img/card-5-valuation.webp'];
 function cardArt(i){SEED=301+i*53;let s=`<defs><radialGradient id="cg${i}" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="${['#0b4a55','#0b4a3c','#3a1f4f','#0b3550','#4a3a0b'][i]}"/><stop offset="1" stop-color="#07090b"/></radialGradient></defs><rect width="400" height="440" fill="url(#cg${i})" fill-opacity=".5"/>`;
  if(i===0)[60,90,80,130,170,210].forEach((h,k)=>s+=`<rect x="${70+k*44}" y="${330-h}" width="28" height="${h}" rx="5" fill="#5cf6c8" opacity="${.35+k*.1}"/>`);
@@ -554,7 +556,7 @@ function cardArt(i){SEED=301+i*53;let s=`<defs><radialGradient id="cg${i}" cx="5
  if(i===4){s+=`<path d="M80 290 A120 120 0 0 1 320 290" stroke="url(#gg)" stroke-width="26" fill="none"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#3ddc84"/><stop offset=".55" stop-color="#ffd34a"/><stop offset="1" stop-color="#ff6b57"/></linearGradient></defs><line x1="200" y1="290" x2="140" y2="200" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="290" r="12" fill="#fff"/>`}
  return`<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`}
 function renderHome(){const A=DA,rc=recOf(A);
- $('home-card').innerHTML=`${gaugeSVG(A.total)}<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px"><div><div style="font-family:"Be Vietnam Pro";font-weight:800;font-size:26px;color:#fff">DEMO</div><div style="color:#8fa3a8;font-size:13px">Báo cáo mẫu · dữ liệu giả lập</div></div><span class="rec" style="margin:0;background:${rc[1]};font-size:17px">${rc[0]}</span></div><div class="fvbar"><div class="tr"><div class="pin" style="left:${pinPos(A)}%"></div></div><div class="fvlab"><span>Giá ${vnd(A.I.price)}</span><span>Hợp lý ${vnd(A.fv)}</span></div></div><div class="board" style="margin-top:14px">${[['ROE',pc(A.L.roe)],['Tăng trưởng LN',pc(A.niC)+'/năm'],['F-Score',A.pS+'/9']].map(([l,v])=>`<div><span>${l}</span><b class="g">${v}</b></div>`).join('')}</div>`;
+ $('home-card').innerHTML=`${gaugeSVG(A.total)}<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px"><div><div style="font-family:"Be Vietnam Pro";font-weight:800;font-size:26px;color:#fff">DEMO</div><div style="color:#8fa3a8;font-size:13px">Báo cáo mẫu · dữ liệu giả lập</div></div><span class="rec" style="margin:0;background:${rc[1]};font-size:17px">${rc[0]}</span></div><div class="fvbar"><div class="tr"><div class="pin" style="left:${pinPos(A)}%"></div></div><div class="fvlab"><span>Giá ${vnd(A.I.price)}</span><span>Ước tính ${vnd(A.fv)}</span></div></div><div class="board" style="margin-top:14px">${[['ROE',pc(A.L.roe)],['Tăng trưởng LN',pc(A.niC)+'/năm'],['F-Score',A.pS+'/9']].map(([l,v])=>`<div><span>${l}</span><b class="g">${v}</b></div>`).join('')}</div>`;
  // ruộng nến
  SEED=42;const rows=[];for(let r=0;r<12;r++){let h='';for(let c=0;c<46;c++){const b=6+rnd()*34,w=b+6+rnd()*14,u=rnd()>.42;h+=`<div class="hx-c ${u?'u':'d'}" style="height:${w.toFixed(0)}px"><i style="top:0;bottom:0"></i><b style="top:${((w-b)/2).toFixed(0)}px;height:${b.toFixed(0)}px"></b></div>`}rows.push(`<div class="hx-row">${h}</div>`)}
  $('hx-field').innerHTML='<div class="hx-strip">'+rows.join('')+rows.join('')+'</div>';
@@ -575,7 +577,7 @@ addEventListener('scroll',hxScroll,{passive:true});
 function renderDemo(){const el=$('rep-demo');el.querySelectorAll('svg[data-c]').forEach(s=>RO.unobserve(s));el.innerHTML=reportHTML(DA,SAMPLE,'demo');bindCharts(el,DA)}
 
 /* ================= điều hướng ================= */
-const VIEWS=['trang-chu','demo','phan-tich','ke-hoach','kien-thuc','quan-tri'];let cur='';
+const VIEWS=['trang-chu','demo','phan-tich','ke-hoach','kien-thuc','quan-tri','chinh-sach-bao-mat'];let cur='';
 function route(){let v=(location.hash||'').slice(1);if(!VIEWS.includes(v))v='trang-chu';
  if(v!==cur){cur=v;document.body.classList.toggle('home-on',v==='trang-chu');document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));window.scrollTo(0,0)}
  if(v==='demo'&&!renderDemo.done){renderDemo.done=1;renderDemo()}

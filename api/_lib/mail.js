@@ -49,10 +49,7 @@ function resendCodeEmail({ name, code }) {
 
 function adminNotifyEmail(c) {
   const rows = [
-    ['Họ tên', c.full_name], ['Email', c.email], ['Điện thoại', c.phone],
-    ['Ngày sinh', c.dob], ['Tỉnh/Thành phố', c.city], ['Địa chỉ', c.address],
-    ['Đã có tài khoản CK', c.has_account ? 'Đã có' : 'Chưa có'],
-    ['Thời gian mở TK', c.account_duration || '—'], ['Công ty chứng khoán', c.broker || '—'],
+    ['Họ tên', c.full_name], ['Email', c.email], ['Điện thoại', c.phone || '—'],
   ];
   return {
     subject: `Khách mới đăng ký: ${c.full_name}`,

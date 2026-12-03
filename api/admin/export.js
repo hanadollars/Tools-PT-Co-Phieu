@@ -20,17 +20,16 @@ module.exports = withHandler(async (req, res) => {
   if (!requireAdmin(req)) return send(res, 401, { ok: false, msg: 'Chưa đăng nhập quản trị' });
 
   const { data, error } = await sb().from('customers').select(
-    'full_name, email, phone, dob, city, address, has_account, account_duration, broker, activated, last_active_at, created_at'
+    'full_name, email, phone, activated, last_active_at, created_at'
   ).order('created_at', { ascending: false });
   if (error) throw error;
 
-  const header = ['Ngày đăng ký', 'Họ tên', 'Email', 'Điện thoại', 'Ngày sinh', 'Tỉnh/Thành phố', 'Địa chỉ', 'Tài khoản chứng khoán', 'Trạng thái', 'Lần hoạt động cuối'];
+  const header = ['Ngày đăng ký', 'Họ tên', 'Email', 'Điện thoại', 'Trạng thái', 'Lần hoạt động cuối'];
   const lines = [header.map(csvCell).join(',')];
   (data || []).forEach(c => {
-    const acct = c.has_account ? `Đã có (${c.account_duration || ''}) tại ${c.broker || ''}` : 'Chưa có';
     lines.push([
       new Date(c.created_at).toLocaleString('vi-VN'),
-      c.full_name, c.email, c.phone, c.dob, c.city, c.address, acct,
+      c.full_name, c.email, c.phone || '',
       STATUS_LABEL[statusOf(c)],
       c.last_active_at ? new Date(c.last_active_at).toLocaleString('vi-VN') : '',
     ].map(csvCell).join(','));

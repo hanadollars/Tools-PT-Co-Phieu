@@ -14,7 +14,7 @@ module.exports = withHandler(async (req, res) => {
   if (!requireAdmin(req)) return send(res, 401, { ok: false, msg: 'Chưa đăng nhập quản trị' });
 
   let q = sb().from('customers').select(
-    'id, full_name, email, phone, city, address, dob, has_account, account_duration, broker, activated, last_active_at, created_at'
+    'id, full_name, email, phone, activated, last_active_at, created_at'
   ).order('created_at', { ascending: false });
 
   const term = (req.query && req.query.q ? String(req.query.q) : '').trim();

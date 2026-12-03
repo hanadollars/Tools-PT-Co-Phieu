@@ -17,18 +17,11 @@ module.exports = withHandler(async (req, res) => {
 
   const code = genCode();
   const now = new Date().toISOString();
-  const broker = v.has === 'yes' ? (v.brk === 'Khác' ? v.brk2 : v.brk) : null;
 
   const row = {
     full_name: String(v.name).trim(),
-    dob: v.dob,
     email,
-    phone: String(v.phone).trim(),
-    city: String(v.city).trim(),
-    address: String(v.addr).trim(),
-    has_account: v.has === 'yes',
-    account_duration: v.has === 'yes' ? (v.dur || null) : null,
-    broker,
+    phone: v.phone ? String(v.phone).trim() : null,
     password_hash: hashPassword(v.password),
     code_hash: hashCode(code, process.env.CODE_PEPPER),
     code_issued_at: now,

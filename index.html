@@ -6,10 +6,10 @@
 <title>HanaDollars Stock Analyzer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="HanaDollars Stock Analyzer – phân tích báo cáo tài chính, chấm điểm doanh nghiệp, định giá cổ phiếu và lập kế hoạch đầu tư chứng khoán Việt Nam.">
+<meta name="description" content="HanaDollars Stock Analyzer – công cụ tính toán chỉ số tài chính và mô phỏng định giá từ báo cáo tài chính bạn tải lên, dành cho mục đích học tập và tự nghiên cứu cổ phiếu Việt Nam.">
 <meta name="theme-color" content="#002e27">
 <meta property="og:title" content="HanaDollars Stock Analyzer">
-<meta property="og:description" content="Đọc báo cáo tài chính trong 3 phút. Biết cổ phiếu đáng mua ở giá nào.">
+<meta property="og:description" content="Đọc báo cáo tài chính nhanh hơn, hiểu doanh nghiệp rõ hơn – công cụ tính toán, không phải lời khuyên đầu tư.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -20,7 +20,7 @@
   <nav class="tabs" aria-label="Chức năng">
     <a href="#trang-chu">Trang chủ</a><a href="#demo">Demo</a>
     <a href="#phan-tich"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Phân tích</a>
-    <a href="#ke-hoach"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Kế hoạch đầu tư</a>
+    <a href="#ke-hoach"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Mô phỏng quản lý vốn</a>
     <a href="#kien-thuc">Kiến thức</a><a href="#quan-tri" id="nav-admin" hidden>Quản trị</a>
   </nav>
   <div class="auth" id="auth"></div>
@@ -33,8 +33,8 @@
     <div class="hx-sky"></div><div class="hx-hero-img" aria-hidden="true"></div><div class="hx-field" id="hx-field" aria-hidden="true"></div><div class="hx-fade"></div>
     <div class="hx-hero-in">
       <p class="hx-kick-sm">Công cụ phân tích cổ phiếu cho nhà đầu tư Việt Nam</p>
-      <h1>Biết cổ phiếu nào đáng mua <em>– và mua ở giá nào</em></h1>
-      <p class="hx-sub">Tải báo cáo tài chính lên, sau 3 phút bạn có điểm sức khỏe doanh nghiệp, giá trị hợp lý của cổ phiếu và kế hoạch mua – chốt lời cho đúng số vốn của mình.</p>
+      <h1>Đọc báo cáo tài chính nhanh hơn, <em>hiểu doanh nghiệp rõ hơn</em></h1>
+      <p class="hx-sub">Công cụ tính toán chỉ số tài chính và mô phỏng định giá từ báo cáo tài chính bạn tải lên – dành cho mục đích học tập và tự nghiên cứu.</p>
       <div class="hx-cta"><button class="hx-btn" data-open="reg">Đăng ký dùng ngay</button><a class="hx-btn ghost" href="#demo">Xem báo cáo mẫu</a></div>
       <div class="hx-badges"><span>Không cần biết đọc BCTC</span><span>4 phương pháp định giá</span><span>Cổ phiếu HOSE, HNX, UPCoM</span></div>
     </div>
@@ -43,9 +43,9 @@
 
   <section class="hx-black" id="hx-black"><div class="hx-black-in">
     <div class="hx-glass hx-rv" id="home-card"></div>
-    <div class="hx-claim hx-rv"><h2>Đọc số liệu<br>Định giá<br>Ra quyết định</h2>
-      <p>Hàng trăm trang báo cáo tài chính được rút gọn thành một điểm số sức khỏe, một mức giá hợp lý và một kế hoạch hành động rõ ràng.</p>
-      <div class="hx-chain" aria-label="Quy trình: báo cáo tài chính, điểm, giá trị hợp lý, lợi nhuận"><span>BCTC</span><i></i><span>Điểm</span><i></i><span>Giá</span><i></i><span class="on">Lãi</span></div></div>
+    <div class="hx-claim hx-rv"><h2>Đọc số liệu<br>Tính chỉ số<br>Tự nghiên cứu</h2>
+      <p>Hàng trăm trang báo cáo tài chính được rút gọn thành các chỉ số sức khỏe tài chính, một mức giá trị ước tính theo mô hình và một bảng mô phỏng quản lý vốn để bạn tự tham khảo.</p>
+      <div class="hx-chain" aria-label="Quy trình: báo cáo tài chính, điểm, giá trị ước tính, mô phỏng vốn"><span>BCTC</span><i></i><span>Điểm</span><i></i><span>Giá</span><i></i><span class="on">Vốn</span></div></div>
   </div></section>
 
   <section class="hx-what" id="hx-what"><div class="hx-sticky">
@@ -73,26 +73,26 @@
   </section>
 
   <section class="hx-white" style="padding-top:0">
-    <p class="hx-label c hx-rv">Lợi thế</p><h2 class="hx-xxl hx-rv">Phân tích, Định giá và Kế hoạch trong một công cụ</h2>
+    <p class="hx-label c hx-rv">Lợi thế</p><h2 class="hx-xxl hx-rv">Phân tích, Định giá và Mô phỏng quản lý vốn trong một công cụ</h2>
     <div class="hx-panel hx-adv hx-rv"><div id="hx-iso2"></div>
-      <div class="hx-adv-list"><p>Gộp đọc báo cáo, định giá và quản lý vốn vào một nơi, HanaDollars Stock giúp bạn đầu tư:</p><ol>
+      <div class="hx-adv-list"><p>Gộp đọc báo cáo, định giá và mô phỏng quản lý vốn vào một nơi, HanaDollars Stock giúp bạn tự nghiên cứu cổ phiếu:</p><ol>
         <li><span>01.</span><b>Nhanh</b><em>Có báo cáo phân tích trong khoảng 3 phút sau khi tải BCTC</em></li>
         <li><span>02.</span><b>Khách quan</b><em>Dựa trên số liệu và 4 phương pháp định giá phổ biến</em></li>
-        <li><span>03.</span><b>Có kỷ luật</b><em>Vùng mua, cắt lỗ, chốt lời được tính sẵn cho vốn của bạn</em></li>
+        <li><span>03.</span><b>Có cấu trúc</b><em>Vùng giá có biên an toàn theo mô hình, ngưỡng giới hạn rủi ro và mức chốt lời mô phỏng được tính theo vốn bạn nhập</em></li>
         <li><span>04.</span><b>Bảo mật</b><em>Số liệu phân tích lưu trên trình duyệt của chính bạn</em></li></ol></div></div>
   </section>
 
   <section class="hx-grid"><div class="hx-grid-in">
-    <div class="hx-cell"><p class="hx-label">Cách hoạt động</p><h3>Ba bước để có báo cáo phân tích</h3><ol><li><b>Chọn mã và tải BCTC</b> – kéo thả file PDF, Word, Excel hoặc dán bảng số liệu.</li><li><b>Xem báo cáo</b> – điểm doanh nghiệp, giá trị hợp lý, so sánh đối thủ, chỉ số đáng lưu ý.</li><li><b>Lập kế hoạch</b> – nhập vốn để có số cổ phiếu, các đợt giải ngân, cắt lỗ và chốt lời.</li></ol></div>
+    <div class="hx-cell"><p class="hx-label">Cách hoạt động</p><h3>Ba bước để có báo cáo phân tích</h3><ol><li><b>Chọn mã và tải BCTC</b> – kéo thả file PDF, Word, Excel hoặc dán bảng số liệu.</li><li><b>Xem báo cáo</b> – chỉ số sức khỏe tài chính, giá trị ước tính, so sánh đối thủ, chỉ số đáng lưu ý.</li><li><b>Mô phỏng quản lý vốn</b> – nhập vốn để xem số cổ phiếu theo mô hình, các đợt giải ngân giả định, ngưỡng giới hạn rủi ro và các mức chốt lời mô phỏng.</li></ol></div>
     <div class="hx-cell"><div class="hx-frame"><div id="hx-mini"></div></div></div>
     <div class="hx-cell"><p class="hx-label">Câu hỏi thường gặp</p><h3>Trước khi bắt đầu</h3>
       <details><summary>Công cụ có tự lấy giá cổ phiếu không?</summary><p>Bạn nhập giá hiện tại từ bảng giá của công ty chứng khoán. Báo cáo tính lại ngay khi giá thay đổi.</p></details>
       <details><summary>Tôi lấy báo cáo tài chính ở đâu?</summary><p>Trên website quan hệ cổ đông của doanh nghiệp, hoặc CafeF, Vietstock. Nên dùng BCTC năm đã kiểm toán, bản hợp nhất.</p></details>
       <details><summary>Có phân tích được ngân hàng, bảo hiểm không?</summary><p>Phiên bản hiện tại tối ưu cho doanh nghiệp sản xuất, thương mại, dịch vụ, bất động sản. Ngân hàng, bảo hiểm có cấu trúc báo cáo khác nên một số chỉ số không áp dụng.</p></details>
       <details><summary>Kết quả có phải lời khuyên đầu tư?</summary><p>Không. Đây là công cụ tính toán dựa trên số liệu bạn cung cấp; quyết định cuối cùng là của bạn.</p></details></div>
-    <div class="hx-cell" style="display:flex;flex-direction:column;justify-content:center"><p class="hx-label">Bắt đầu</p><h3>Phân tích mã cổ phiếu của bạn ngay hôm nay</h3><p>Đăng ký thông tin, nhận mã kích hoạt từ HanaDollars và mở khóa tab Phân tích cùng Kế hoạch đầu tư.</p><div class="hx-cta"><button class="hx-btn" style="background:#0b0d0f;color:#fff" data-open="reg">Đăng ký ngay</button><a class="hx-btn" style="border:1px solid #0b0d0f" href="#demo">Xem demo</a></div></div>
+    <div class="hx-cell" style="display:flex;flex-direction:column;justify-content:center"><p class="hx-label">Bắt đầu</p><h3>Phân tích mã cổ phiếu của bạn ngay hôm nay</h3><p>Đăng ký thông tin, nhận mã kích hoạt từ HanaDollars và mở khóa tab Phân tích cùng Mô phỏng quản lý vốn.</p><div class="hx-cta"><button class="hx-btn" style="background:#0b0d0f;color:#fff" data-open="reg">Đăng ký ngay</button><a class="hx-btn" style="border:1px solid #0b0d0f" href="#demo">Xem demo</a></div></div>
   </div></section>
-  <footer class="hx-foot"><div class="in"><div><a href="https://hanadola.com">HanaDollars</a><a href="#kien-thuc">Kiến thức</a><a href="#quan-tri">Quản trị</a></div><span>© 2026 · Kết quả mang tính tham khảo, không phải lời khuyên đầu tư.</span></div></footer>
+  <footer class="hx-foot"><div class="in"><div><a href="https://hanadola.com">HanaDollars</a><a href="#kien-thuc">Kiến thức</a><a href="#chinh-sach-bao-mat">Chính sách bảo mật</a><a href="#quan-tri">Quản trị</a></div><span>© 2026 · HanaDollars không phải công ty chứng khoán và không cung cấp dịch vụ tư vấn đầu tư chứng khoán. Kết quả là phép tính tự động từ số liệu do người dùng cung cấp, chỉ phục vụ học tập và tham khảo, không phải khuyến nghị mua, bán hay nắm giữ bất kỳ chứng khoán nào. Người dùng tự chịu trách nhiệm với quyết định đầu tư của mình.</span></div></footer>
 </section>
 
 
@@ -146,20 +146,20 @@
   <div class="gate"></div>
   <div class="unl" hidden>
   <div class="band"><div class="wrap">
-    <h2 id="pl-title">Kế hoạch đầu tư</h2>
-    <p class="lead">Kế hoạch dựa trên giá trị hợp lý từ tab Phân tích. Bạn có thể sửa từng thông số.</p>
+    <h2 id="pl-title">Mô phỏng quản lý vốn</h2>
+    <p class="lead">Đây là bảng tính mô phỏng dựa trên giá trị ước tính từ tab Phân tích và các thông số bạn tự nhập; không phải khuyến nghị mua, bán hay nắm giữ, bạn tự chịu trách nhiệm với quyết định của mình. Bạn có thể sửa từng thông số.</p>
     <div class="igrid">
       <label class="f">Mã cổ phiếu<input id="p-ticker" list="dl-tickers"></label>
       <label class="f">Giá hiện tại (đồng)<input id="p-price" inputmode="decimal"></label>
-      <label class="f">Giá trị hợp lý (đồng)<input id="p-fv" inputmode="decimal"></label>
-      <label class="f">Giá mục tiêu cao (đồng)<input id="p-t2" inputmode="decimal"></label>
+      <label class="f">Giá trị ước tính (đồng)<input id="p-fv" inputmode="decimal"></label>
+      <label class="f">Giá trị ước tính cao (đồng)<input id="p-t2" inputmode="decimal"></label>
       <label class="f">Điểm doanh nghiệp (0–100)<input id="p-score" inputmode="decimal"></label>
       <label class="f">Tổng vốn đầu tư của bạn (đồng)<input id="p-cap" inputmode="decimal"></label>
       <label class="f">Khẩu vị rủi ro<select id="p-prof"><option value="0">Thận trọng</option><option value="1" selected>Cân bằng</option><option value="2">Mạo hiểm</option></select></label>
       <label class="f">Rủi ro tối đa chấp nhận (% tổng vốn)<input id="p-risk" inputmode="decimal"></label>
       <label class="f">Biên an toàn (%)<input id="p-mos" inputmode="decimal"></label>
       <label class="f">Phí giao dịch (%/chiều)<input id="p-fee" inputmode="decimal"></label>
-      <label class="f">Giá cắt lỗ (trống = tự tính)<input id="p-stop" inputmode="decimal"></label>
+      <label class="f">Ngưỡng giới hạn rủi ro do bạn tự đặt (trống = tự tính)<input id="p-stop" inputmode="decimal"></label>
     </div>
     <div class="btns"><button id="p-sync" class="pri">Lấy lại từ kết quả phân tích</button></div>
   </div></div>
@@ -200,9 +200,28 @@
 
 <!-- QUẢN TRỊ -->
 <section data-view="quan-tri"><div class="band"><div class="wrap" id="admin"></div></div></section>
+
+<!-- CHÍNH SÁCH BẢO MẬT -->
+<section data-view="chinh-sach-bao-mat">
+  <div class="band"><div class="wrap">
+    <h2>Chính sách bảo mật</h2>
+    <p class="lead">HanaDollars tôn trọng quyền riêng tư của bạn. Trang này giải thích dữ liệu nào được thu thập khi đăng ký sử dụng công cụ, vì mục đích gì, lưu trữ ở đâu, trong bao lâu và quyền của bạn với dữ liệu đó.</p>
+    <h3 class="ktitle">Dữ liệu thu thập</h3>
+    <p>Khi đăng ký, chúng tôi thu thập: họ tên, địa chỉ email, số điện thoại (nếu bạn cung cấp), mật khẩu và mã kích hoạt (cả hai chỉ lưu dưới dạng băm, không lưu dạng chữ gốc), cùng thời điểm bạn hoạt động gần nhất trên công cụ. Số liệu báo cáo tài chính bạn nhập để phân tích chỉ lưu trên trình duyệt của chính bạn, không gửi lên máy chủ của HanaDollars.</p>
+    <h3 class="ktitle">Mục đích sử dụng</h3>
+    <p>Dữ liệu trên được dùng để: tạo và xác thực tài khoản của bạn, gửi mã kích hoạt và các email liên quan đến tài khoản, và xác định tài khoản hợp lệ để mở khóa tab Phân tích cùng Mô phỏng quản lý vốn. HanaDollars không bán, không chia sẻ dữ liệu này cho bên thứ ba ngoài các nhà cung cấp hạ tầng nêu dưới đây, và không dùng cho mục đích quảng cáo.</p>
+    <h3 class="ktitle">Nơi lưu trữ</h3>
+    <p>Dữ liệu tài khoản lưu trên <b>Supabase</b> (máy chủ đặt tại Singapore). Email được gửi qua dịch vụ <b>Resend</b>. Đây là hai nhà cung cấp hạ tầng kỹ thuật phục vụ việc vận hành công cụ; HanaDollars không chia sẻ dữ liệu của bạn cho bên thứ ba nào khác ngoài hai dịch vụ này.</p>
+    <h3 class="ktitle">Thời gian lưu trữ</h3>
+    <p>Dữ liệu được lưu trong suốt thời gian tài khoản còn tồn tại. Bạn có thể yêu cầu xóa bất cứ lúc nào; dữ liệu sẽ bị xóa vĩnh viễn khỏi hệ thống ngay sau khi xác nhận.</p>
+    <h3 class="ktitle">Quyền của bạn</h3>
+    <p>Bạn có quyền xem lại và yêu cầu chỉnh sửa thông tin đã cung cấp, và tự xóa tài khoản bất cứ lúc nào bằng nút <b>“Xóa tài khoản”</b> ở góc trên bên phải sau khi đăng nhập (yêu cầu nhập mật khẩu để xác nhận). Bạn cũng có thể liên hệ trực tiếp với HanaDollars để được hỗ trợ các yêu cầu này.</p>
+    <p class="hint">Chính sách này có thể được cập nhật theo thời gian; phiên bản mới nhất luôn hiển thị tại trang này.</p>
+  </div></div>
+</section>
 </main>
 
-<footer class="band"><div class="wrap">© HanaDollars · Công cụ tính toán dựa trên số liệu người dùng cung cấp và các phương pháp định giá phổ biến; kết quả mang tính tham khảo, không phải lời khuyên đầu tư. Nhà đầu tư tự chịu trách nhiệm với quyết định của mình. · <a href="#quan-tri">Quản trị</a></div></footer>
+<footer class="band"><div class="wrap">© HanaDollars · HanaDollars không phải công ty chứng khoán và không cung cấp dịch vụ tư vấn đầu tư chứng khoán. Kết quả là phép tính tự động từ số liệu do người dùng cung cấp, chỉ phục vụ học tập và tham khảo, không phải khuyến nghị mua, bán hay nắm giữ bất kỳ chứng khoán nào. Người dùng tự chịu trách nhiệm với quyết định đầu tư của mình. · <a href="#chinh-sach-bao-mat">Chính sách bảo mật</a> · <a href="#quan-tri">Quản trị</a></div></footer>
 
 <div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><button class="x" id="m-x" aria-label="Đóng">Đóng</button><div id="m-body"></div></div></div>
 <div class="toast" id="toast" role="status"></div>

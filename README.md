@@ -28,8 +28,11 @@ hanadola-stock-analyzer/
 │   ├── resend-code.js    # POST – gửi lại mã kích hoạt
 │   ├── me.js             # GET  – kiểm tra phiên đăng nhập hiện tại
 │   ├── logout.js         # POST – đăng xuất
+│   ├── delete-account.js # POST – khách tự xóa tài khoản (yêu cầu nhập mật khẩu)
 │   └── admin/            # login, logout, customers (danh sách), resend, export (CSV)
-├── supabase/schema.sql   # Chạy trong Supabase SQL Editor để tạo bảng customers
+├── supabase/
+│   ├── schema.sql        # Chạy trong Supabase SQL Editor để tạo bảng customers
+│   └── migration_giam_du_lieu.sql  # Chạy nếu bảng đã tồn tại từ schema.sql cũ, để xóa cột dữ liệu cá nhân không còn thu thập
 └── README.md
 ```
 
@@ -67,7 +70,8 @@ git push -u origin main
 ### 1. Tạo Supabase
 
 1. Vào [supabase.com](https://supabase.com) → **New project** (chọn vùng Singapore cho gần Việt Nam) → đặt mật khẩu database, chờ project khởi tạo.
-2. Vào **SQL Editor → New query**, dán toàn bộ nội dung file `supabase/schema.sql` trong repo này → **Run**. Lệnh này tạo bảng `customers`, bật Row Level Security và **không** tạo policy nào, nghĩa là chỉ server (dùng khóa service role bên dưới) đọc/ghi được, trình duyệt không thể truy cập trực tiếp.
+2. Vào **SQL Editor → New query**, dán toàn bộ nội dung file `supabase/schema.sql` trong repo này → **Run**. Lệnh này tạo bảng `customers` (chỉ thu thập họ tên, email, số điện thoại không bắt buộc, mật khẩu và mã kích hoạt đã băm – không thu thập ngày sinh, địa chỉ, tỉnh/thành hay thông tin tài khoản chứng khoán), bật Row Level Security và **không** tạo policy nào, nghĩa là chỉ server (dùng khóa service role bên dưới) đọc/ghi được, trình duyệt không thể truy cập trực tiếp.
+   - Nếu bảng `customers` đã được tạo từ trước bằng phiên bản `schema.sql` cũ (có thêm các cột ngày sinh, địa chỉ, tỉnh/thành, tài khoản chứng khoán), chạy thêm file `supabase/migration_giam_du_lieu.sql` để xóa các cột đó khỏi bảng hiện có.
 3. Vào **Project Settings → API**, lấy:
    - **Project URL** → biến `SUPABASE_URL`.
    - **service_role key** (mục *Project API keys*, không phải `anon` key) → biến `SUPABASE_SERVICE_ROLE_KEY`. Khóa này có toàn quyền trên database, **không** để lộ ra frontend hay commit lên Git – chỉ khai báo trong biến môi trường server.
@@ -102,10 +106,11 @@ Project trên Vercel → **Settings → Environment Variables**, thêm đủ cá
 
 ## Quy trình đăng ký / cấp mã (tự động)
 
-1. Khách bấm **Đăng ký**, điền thông tin và đặt mật khẩu. Hệ thống lưu khách vào Supabase, tạo mã kích hoạt dạng `HD-xxxx-xxxx` và gửi email cho khách (qua Resend) kèm hướng dẫn; đồng thời gửi email thông báo tới `ADMIN_NOTIFY_EMAIL`.
-2. Khách bấm **Đăng nhập**, nhập email + mật khẩu + mã kích hoạt (chỉ cần ở lần đầu) để mở tab Phân tích và Kế hoạch đầu tư. Từ lần sau chỉ cần email + mật khẩu.
+1. Khách bấm **Đăng ký**, điền họ tên, email, số điện thoại (không bắt buộc) và đặt mật khẩu. Hệ thống lưu khách vào Supabase, tạo mã kích hoạt dạng `HD-xxxx-xxxx` và gửi email cho khách (qua Resend) kèm hướng dẫn; đồng thời gửi email thông báo tới `ADMIN_NOTIFY_EMAIL`.
+2. Khách bấm **Đăng nhập**, nhập email + mật khẩu + mã kích hoạt (chỉ cần ở lần đầu) để mở tab Phân tích và Mô phỏng quản lý vốn. Từ lần sau chỉ cần email + mật khẩu.
 3. Nếu khách không truy cập trong 90 ngày, lần đăng nhập tiếp theo cần nhập lại mã kích hoạt; khách có thể tự bấm **Gửi lại mã** ngay trên form đăng nhập.
 4. Vào **#quan-tri**, nhập `ADMIN_PASSWORD` để xem danh sách khách hàng, tìm kiếm, xem trạng thái (chờ kích hoạt / đang hoạt động / hết hạn do không hoạt động), gửi lại mã cho từng khách hoặc **Xuất CSV** toàn bộ danh sách.
+5. Khách có thể tự xóa tài khoản bất cứ lúc nào bằng nút **Xóa tài khoản** (cần nhập mật khẩu để xác nhận), hoặc xem chi tiết việc thu thập/lưu trữ dữ liệu tại trang **#chinh-sach-bao-mat**.
 
 ## Nguồn ảnh
 
