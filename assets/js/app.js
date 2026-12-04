@@ -3,8 +3,6 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DATA=window.HND_DATA||{tickers:[],exchanges:[],brokers:[]};
-/* Cấu hình liên hệ của HanaDollars: điền email / số Zalo để khách gửi đăng ký nhanh */
-const CFG=Object.assign({email:'',zalo:'',web:'https://hanadola.com',secret:'HND|stock|2026|v1',adminHash:'2chdmpmz9ja'},window.HND_CONFIG||{});
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let tmT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tmT);tmT=setTimeout(()=>t.classList.remove('on'),2600)};
 const copy=async(txt,ok)=>{try{await navigator.clipboard.writeText(txt);toast(ok||'Đã sao chép')}catch(e){toast('Trình duyệt chặn sao chép – hãy bôi đen và nhấn Ctrl/Cmd+C')}};
@@ -228,7 +226,7 @@ ${legalNoticeHTML()}
 <div class="band alt"><div class="wrap"><h2>Tổng hợp theo mô hình: ${rc[0]}</h2><p class="lead">${rc[2]} Khung thời gian mô phỏng 12–24 tháng, có thể cập nhật lại sau mỗi kỳ BCTC quý. Đây là phép tính tham khảo, không phải khuyến nghị đầu tư.</p>
  <div class="plan">${[['Vùng giá có biên an toàn (mô hình)',A.fv?vnd(zl)+' – '+vnd(zh):'—','hl'],['Giá trị ước tính (mô hình)',vnd(A.fv),''],['Giá trị ước tính cao',A.fv?vnd(t2):'—',''],['Ngưỡng giới hạn rủi ro (bạn tự đặt)',vnd(stop),'hr'],['Tỷ trọng tối đa trong danh mục',al,'']].map(([l,v,k])=>`<div class="${k}"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
  <div class="cols" style="margin-top:18px"><div class="card"><h3 class="up">Điểm mạnh theo mô hình</h3><ul class="pts">${(ins.S.length?ins.S:['Chưa có điểm mạnh nổi bật.']).map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="card"><h3 class="dn">Điểm yếu và rủi ro theo mô hình</h3><ul class="pts">${(ins.W.length?ins.W:['Không phát hiện điểm yếu lớn từ số liệu đã nhập.']).map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
- <div class="card" style="margin-top:16px"><h3>Mô phỏng giải ngân theo thông số</h3><ol class="st">${steps.map(t=>`<li>${t}</li>`).join('')}</ol>${mode==='tool'?'<div class="btns"><a class="btn pri" href="#ke-hoach">Xem mô phỏng quản lý vốn chi tiết</a></div>':mode==='demo'?'<div class="btns"><button class="pri" data-open="reg">Đăng ký để mô phỏng quản lý vốn của bạn</button></div>':''}</div>
+ <div class="card" style="margin-top:16px"><h3>Mô phỏng giải ngân theo thông số</h3><ol class="st">${steps.map(t=>`<li>${t}</li>`).join('')}</ol><div class="btns"><a class="btn pri" href="#ke-hoach">Xem mô phỏng quản lý vốn chi tiết</a></div></div>
 </div></div>`}
 const RO=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
 function bindCharts(root,A){root.querySelectorAll('svg[data-c]').forEach(s=>{s._A=A;RO.observe(s);draw(s)})}
@@ -424,98 +422,8 @@ function bFilter(){const q=norm($('b-q').value.trim());const rows=DATA.brokers.f
 $('k-q').oninput=kFilter;$('k-ex-f').onchange=kFilter;$('k-ind').onchange=kFilter;$('b-q').oninput=bFilter;
 document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.jump).scrollIntoView({behavior:'smooth'})});
 
-/* ================= đăng ký / đăng nhập (API máy chủ) ================= */
-async function api(path,opts={}){
- try{const r=await fetch(path,{method:opts.method||'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:opts.body?JSON.stringify(opts.body):undefined});
-  let j={};try{j=await r.json()}catch(e){}
-  return Object.assign({status:r.status},j)}
- catch(e){return{ok:false,msg:'Không kết nối được máy chủ – kiểm tra mạng và thử lại'}}}
-let ME=null,ADMIN=false;
-const unlocked=()=>!!ME||ADMIN;
-async function loadMe(){const r=await api('/api/me',{method:'GET'});ME=r.authenticated?{name:r.name,email:r.email}:null;return r}
-function renderAuth(){const a=$('auth');
- if(ADMIN)a.innerHTML='<span class="who">Quản trị viên</span><button id="b-aout">Thoát quản trị</button>';
- else if(ME)a.innerHTML=`<span class="who">Xin chào, ${esc(ME.name||ME.email)}</span><button id="b-del">Xóa tài khoản</button><button id="b-out">Đăng xuất</button>`;
- else a.innerHTML='<button data-open="login">Đăng nhập</button><button class="pri" data-open="reg">Đăng ký</button>';
- const ao=$('b-aout');if(ao)ao.onclick=async()=>{await api('/api/admin/logout');ADMIN=false;toast('Đã thoát quản trị');refreshGate();location.hash='#trang-chu'};
- const o=$('b-out');if(o)o.onclick=async()=>{await api('/api/logout');ME=null;toast('Bạn đã đăng xuất');refreshGate()};
- const d=$('b-del');if(d)d.onclick=()=>openModal('delete');
- $('nav-admin').hidden=!ADMIN}
-function refreshGate(){const u=unlocked();document.querySelectorAll('.gate').forEach(g=>{const unl=g.parentElement.querySelector('.unl');unl.hidden=!u;g.innerHTML=u?'':`<div class="band"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h2 style="margin-top:12px">Tính năng dành cho thành viên</h2><p class="lead" style="margin-inline:auto">Đăng ký thông tin và nhập mã kích hoạt do HanaDollars cấp để dùng tab Phân tích và Mô phỏng quản lý vốn.</p><div class="btns" style="justify-content:center"><button class="pri" data-open="reg">Đăng ký</button><button data-open="login">Tôi đã có tài khoản – Đăng nhập</button><a class="btn" href="#demo">Xem demo</a></div></div></div>`});
- renderAuth();if(u&&!refreshGate.done){refreshGate.done=1;renderInputs();renderTool()}}
-const PLEDGE='HanaDollars cam kết bảo mật thông tin của bạn: chỉ dùng để xác minh tài khoản và hỗ trợ bạn sử dụng công cụ; không bán, không chia sẻ cho bên thứ ba; chỉ quản trị viên HanaDollars được xem; bạn có thể yêu cầu chỉnh sửa hoặc xóa thông tin bất cứ lúc nào. Xem <a href="#chinh-sach-bao-mat">Chính sách bảo mật</a> để biết chi tiết.';
-function openModal(kind){const b=$('m-body');$('ov').hidden=false;
- if(kind==='reg'){const r=ls.get('hnd-reg')||{};b.innerHTML=`<h2 id="m-title">Đăng ký sử dụng</h2><p class="hint">Điền thông tin và đặt mật khẩu. Hệ thống sẽ tạo tài khoản và gửi mã kích hoạt tới email của bạn.</p>
-  <form id="f-reg" novalidate><div class="igrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
-  <label class="f">Họ và tên *<input name="name" autocomplete="name" value="${esc(r.name||'')}" required></label>
-  <label class="f">Email *<input name="email" type="email" autocomplete="email" value="${esc(r.email||'')}" required></label>
-  <label class="f">Số điện thoại (không bắt buộc)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(r.phone||'')}"></label>
-  <label class="f">Mật khẩu * (ít nhất 8 ký tự)<input name="password" type="password" autocomplete="new-password" required></label>
-  <label class="f">Nhập lại mật khẩu *<input name="password2" type="password" autocomplete="new-password" required></label></div>
-  <div class="pledge"><b>Cam kết bảo mật thông tin.</b> ${PLEDGE}</div>
-  <label class="chk"><input type="checkbox" name="ok" ${r.ok?'checked':''}> <span>Tôi đồng ý cung cấp thông tin trên cho HanaDollars để đăng ký và nhận hỗ trợ sử dụng công cụ, theo cam kết bảo mật ở trên.</span></label>
-  <p class="err" id="r-err"></p><div class="btns"><button class="pri" type="submit">Gửi đăng ký</button><button type="button" data-open="login">Tôi đã có tài khoản</button></div></form>`;
-  const f=$('f-reg'),E=f.elements;
-  f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));v.ok=!!E.namedItem('ok').checked;const err=regErr(v);$('r-err').textContent=err;if(err)return;
-   ls.set('hnd-reg',{name:v.name,email:v.email,phone:v.phone,ok:v.ok});
-   const btn=f.querySelector('button[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Đang gửi…';
-   const res=await api('/api/register',{body:v});btn.disabled=false;btn.textContent=old;
-   if(!res.ok){$('r-err').textContent=res.msg||'Không thể đăng ký, vui lòng thử lại';return}
-   regDone(res.email)}}
- else if(kind==='login'){const r=ls.get('hnd-reg')||{};b.innerHTML=`<h2 id="m-title">Đăng nhập</h2><p class="hint">Nhập email và mật khẩu đã đăng ký.</p><form id="f-log" novalidate><div class="igrid" style="grid-template-columns:minmax(0,1fr)">
-  <label class="f">Email<input name="email" type="email" autocomplete="email" value="${esc(r.email||'')}" required></label>
-  <label class="f">Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
-  <label class="f">Mã kích hoạt <span style="font-weight:400;color:var(--mute)">(chỉ cần khi đăng nhập lần đầu hoặc khi mã hết hiệu lực)</span><input name="code" autocomplete="one-time-code" placeholder="HD-xxxx-xxxx" style="text-transform:uppercase"></label></div>
-  <p class="err" id="l-err"></p><div id="l-expired" hidden></div><div class="btns"><button class="pri" type="submit">Đăng nhập</button><button type="button" data-open="reg">Chưa có tài khoản? Đăng ký</button></div></form>`;
-  $('f-log').onsubmit=async e=>{e.preventDefault();const E=e.target.elements,email=E.namedItem('email').value.trim(),password=E.namedItem('password').value,code=E.namedItem('code').value.trim();
-   $('l-err').textContent='';$('l-expired').hidden=true;
-   const btn=e.target.querySelector('button[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Đang kiểm tra…';
-   const r2=await api('/api/login',{body:{email,password,code}});btn.disabled=false;btn.textContent=old;
-   if(r2.expired){$('l-expired').hidden=false;$('l-expired').innerHTML=`<p class="err">Mã của bạn đã hết hiệu lực do không truy cập trong 3 tháng.</p><div class="btns"><button type="button" id="l-resend">Gửi lại mã về email</button></div>`;
-    $('l-resend').onclick=async()=>{$('l-resend').disabled=true;const rr=await api('/api/resend-code',{body:{email,password}});$('l-resend').disabled=false;toast(rr.ok?'Đã gửi mã mới tới email của bạn':(rr.msg||'Không gửi được mã, thử lại sau'))};
-    return}
-   if(!r2.ok){$('l-err').textContent=r2.msg||'Đăng nhập không thành công';return}
-   ME={name:r2.name,email:r2.email};ls.set('hnd-reg',Object.assign(ls.get('hnd-reg')||{},{email}));closeModal();toast('Đăng nhập thành công');refreshGate();if(['trang-chu','demo'].includes(cur))location.hash='#phan-tich'}}
- else if(kind==='delete'){b.innerHTML=`<h2 id="m-title">Xóa tài khoản</h2><p class="hint">Nhập mật khẩu để xác nhận xóa vĩnh viễn tài khoản và dữ liệu cá nhân của bạn khỏi hệ thống. Hành động này không thể hoàn tác.</p>
-  <form id="f-del" novalidate><label class="f">Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
-  <p class="err" id="d-err"></p><div class="btns"><button class="pri" type="submit" style="background:var(--dn);border-color:transparent">Xóa tài khoản vĩnh viễn</button></div></form>`;
-  $('f-del').onsubmit=async e=>{e.preventDefault();const password=e.target.elements.password.value;
-   const btn=e.target.querySelector('button[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Đang xóa…';
-   const rr=await api('/api/delete-account',{body:{password}});btn.disabled=false;btn.textContent=old;
-   if(!rr.ok){$('d-err').textContent=rr.msg||'Không thể xóa tài khoản';return}
-   ME=null;closeModal();toast('Tài khoản đã được xóa');refreshGate();location.hash='#trang-chu'}}}
-function regErr(v){if(!v.name||v.name.trim().split(/\s+/).length<2)return'Vui lòng nhập đầy đủ họ và tên';
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email||''))return'Email chưa hợp lệ';
- if(v.phone&&!/^(0|\+84)(3|5|7|8|9)\d{8}$/.test(String(v.phone).replace(/[\s.-]/g,'')))return'Số điện thoại chưa hợp lệ (VD: 0912345678)';
- if(!v.ok)return'Bạn cần đồng ý với điều khoản cung cấp thông tin';
- if(!v.password||v.password.length<8)return'Mật khẩu cần ít nhất 8 ký tự';if(v.password!==v.password2)return'Nhập lại mật khẩu chưa khớp';return''}
-function regDone(email){$('m-body').innerHTML=`<h2 id="m-title">Đăng ký thành công!</h2><p>Mã kích hoạt đã gửi tới email <b>${esc(email)}</b> (kiểm tra cả hộp thư Spam/Quảng cáo).</p><p class="hint">Mở email để lấy mã kích hoạt, sau đó bấm “Đăng nhập” và nhập email, mật khẩu cùng mã kích hoạt.</p><div class="btns"><button class="pri" data-open="login">Đăng nhập ngay</button></div>`}
-const closeModal=()=>{$('ov').hidden=true};
-$('m-x').onclick=closeModal;$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeModal()});
-document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openModal(o.dataset.open)}});
-
-/* ================= quản trị ================= */
-let ADMIN_Q='';
-const STLABEL={pending:['Chờ kích hoạt','y'],active:['Đang hoạt động',''],expired:['Hết hạn do không hoạt động','r']};
-async function renderAdmin(){const el=$('admin');
- const r=await api('/api/admin/customers'+(ADMIN_Q?('?q='+encodeURIComponent(ADMIN_Q)):''),{method:'GET'});
- if(r.status===401||!r.ok){ADMIN=false;renderAuth();
-  el.innerHTML=`<div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h2 style="margin-top:12px;justify-content:center">Đăng nhập quản trị</h2><p class="lead" style="margin-inline:auto">Dành cho quản trị viên HanaDollars để quản lý khách hàng và gửi lại mã kích hoạt.</p><form id="f-adm" style="max-width:360px;margin:0 auto"><label class="f" style="text-align:left">Mật khẩu quản trị<input type="password" id="adm-pw" autocomplete="current-password"></label><p class="err" id="adm-err"></p><button class="pri" type="submit" style="width:100%">Vào trang quản trị</button></form></div>`;
-  $('f-adm').onsubmit=async e=>{e.preventDefault();const rr=await api('/api/admin/login',{body:{password:$('adm-pw').value}});if(rr.ok){toast('Đã vào trang quản trị');renderAdmin()}else $('adm-err').textContent=rr.msg||'Mật khẩu không đúng'};
-  return}
- ADMIN=true;renderAuth();
- const list=r.customers||[];
- el.innerHTML=`<h2>Quản trị: danh sách khách hàng</h2><p class="lead">Khách đăng ký và nhận mã kích hoạt tự động qua email. Dùng ô tìm kiếm hoặc nút “Gửi lại mã” khi khách cần hỗ trợ.</p>
- <div class="igrid"><label class="f">Tìm theo tên, email, điện thoại<input id="adm-q" value="${esc(ADMIN_Q)}"></label></div>
- <div class="btns" style="margin-top:10px"><a class="btn" href="/api/admin/export" target="_blank" rel="noopener">Xuất CSV</a><button id="adm-out">Thoát quản trị</button></div>
- <h3 style="margin-top:26px">Khách hàng (${list.length})</h3>
- <div class="scroll card" style="padding:6px 12px"><table class="stack"><thead><tr><th>Ngày đăng ký</th><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Trạng thái</th><th>Hoạt động cuối</th><th></th></tr></thead><tbody>${
-  list.map(c=>{const st=STLABEL[c.status]||['—',''];
-   return`<tr><td>${esc(new Date(c.created_at).toLocaleDateString('vi-VN'))}</td><td style="text-align:left">${esc(c.full_name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone||'—')}</td><td><span class="chip ${st[1]}">${st[0]}</span></td><td>${c.last_active_at?esc(new Date(c.last_active_at).toLocaleDateString('vi-VN')):'—'}</td><td><button data-resend="${esc(c.email)}">Gửi lại mã</button></td></tr>`}).join('')||'<tr><td colspan="7" class="hint">Chưa có khách hàng.</td></tr>'
- }</tbody></table></div>`;
- $('adm-q').onchange=()=>{ADMIN_Q=$('adm-q').value.trim();renderAdmin()};
- $('adm-out').onclick=async()=>{await api('/api/admin/logout');ADMIN=false;toast('Đã thoát quản trị');renderAuth();location.hash='#trang-chu'};
- el.querySelectorAll('[data-resend]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const rr=await api('/api/admin/resend',{body:{email:btn.dataset.resend}});btn.disabled=false;toast(rr.ok?'Đã gửi lại mã':(rr.msg||'Không gửi được mã'))})}
+/* ================= thoát (khóa lại website) ================= */
+const bLock=$('b-lock');if(bLock)bLock.onclick=async()=>{bLock.disabled=true;try{await fetch('/api/lock',{method:'POST'})}catch(e){}location.href='/'};
 
 /* ================= trang chủ & demo ================= */
 const DA=analyze(fixS(clone(SAMPLE)));
@@ -577,15 +485,13 @@ addEventListener('scroll',hxScroll,{passive:true});
 function renderDemo(){const el=$('rep-demo');el.querySelectorAll('svg[data-c]').forEach(s=>RO.unobserve(s));el.innerHTML=reportHTML(DA,SAMPLE,'demo');bindCharts(el,DA)}
 
 /* ================= điều hướng ================= */
-const VIEWS=['trang-chu','demo','phan-tich','ke-hoach','kien-thuc','quan-tri','chinh-sach-bao-mat'];let cur='';
+const VIEWS=['trang-chu','demo','phan-tich','ke-hoach','kien-thuc'];let cur='';
 function route(){let v=(location.hash||'').slice(1);if(!VIEWS.includes(v))v='trang-chu';
  if(v!==cur){cur=v;document.body.classList.toggle('home-on',v==='trang-chu');document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));window.scrollTo(0,0)}
  if(v==='demo'&&!renderDemo.done){renderDemo.done=1;renderDemo()}
- if(v==='ke-hoach'&&unlocked()){const p=ls.get('hnd-plan');if(p&&!route.pl){route.pl=1;PIN.forEach(k=>{if(p[k]!=null)$(k).value=p[k]})}if(!$('p-fv').value)planSync();else renderPlan()}
- if(v==='quan-tri')renderAdmin()}
+ if(v==='ke-hoach'){const p=ls.get('hnd-plan');if(p&&!route.pl){route.pl=1;PIN.forEach(k=>{if(p[k]!=null)$(k).value=p[k]})}if(!$('p-fv').value)planSync();else renderPlan()}}
 addEventListener('hashchange',route);
-renderKnow();renderHome();refreshGate();route();setHW(0);hxScroll();
-loadMe().then(()=>{refreshGate();route()});
+renderKnow();renderHome();renderInputs();renderTool();route();setHW(0);hxScroll();
 if(window.__HND_TEST)window.__HND_TEST={extract,mergeInto,analyze,lineCells,getT:()=>T,renderPlan,planSync};
 // tính năng nền tảng: AI đọc báo cáo
 (async()=>{try{if(!window.claude||!window.claude.use)return;

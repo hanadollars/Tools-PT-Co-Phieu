@@ -1,38 +1,31 @@
 # HanaDollars Stock Analyzer
 
-Website phân tích báo cáo tài chính cổ phiếu Việt Nam của HanaDollars: chấm điểm doanh nghiệp, định giá theo 4 phương pháp, so sánh đối thủ, lập kế hoạch đầu tư và tra cứu kiến thức thị trường.
+Website phân tích báo cáo tài chính cổ phiếu Việt Nam của HanaDollars: chấm điểm doanh nghiệp, định giá theo 4 phương pháp, so sánh đối thủ, mô phỏng quản lý vốn và tra cứu kiến thức thị trường.
 
-Giao diện là website tĩnh (HTML + CSS + JavaScript, **không cần build**); đăng ký, đăng nhập và quản trị chạy qua Vercel Serverless Functions (thư mục `/api`) kết nối Supabase (lưu khách hàng) và Resend (gửi email). Tất cả deploy chung trên Vercel.
+Giao diện là website tĩnh (HTML + CSS + JavaScript, **không cần build**). Toàn bộ website được khóa phía máy chủ bằng **một mã truy cập dùng chung** (không có tài khoản, không thu thập thông tin cá nhân nào của khách): một Vercel Edge Middleware (`middleware.js`) chặn mọi request chưa có cookie hợp lệ và hiển thị trang khóa `lock.html`; khi nhập đúng mã, một Vercel Serverless Function (`/api/unlock`) cấp cookie ký số cho phép truy cập trong 30 ngày.
 
 ## Cấu trúc thư mục
 
 ```
 hanadola-stock-analyzer/
-├── index.html            # Trang chính (6 tab: Trang chủ, Demo, Phân tích, Kế hoạch, Kiến thức, Quản trị)
+├── index.html            # Trang chính (5 tab: Trang chủ, Demo, Phân tích, Mô phỏng quản lý vốn, Kiến thức)
+├── lock.html              # Trang khóa – nhập mã truy cập (hiển thị khi chưa mở khóa)
+├── middleware.js          # Vercel Edge Middleware – chặn mọi request chưa có cookie "access" hợp lệ
 ├── favicon.svg
-├── robots.txt
-├── vercel.json           # Cấu hình Vercel: header bảo mật, cache
-├── .env.example          # Danh sách biến môi trường cần khai báo (không chứa giá trị thật)
+├── robots.txt             # Disallow: / (chặn toàn bộ công cụ tìm kiếm)
+├── vercel.json            # Cấu hình Vercel: header bảo mật, cache, X-Robots-Tag
+├── .env.example           # Danh sách biến môi trường cần khai báo (không chứa giá trị thật)
 ├── assets/
-│   ├── css/style.css     # Giao diện
-│   ├── img/              # Ảnh trang chủ (nền hero, các bước, thẻ trụ cột, ảnh thành phố) – xem mục Nguồn ảnh
+│   ├── css/style.css      # Giao diện
+│   ├── img/               # Ảnh trang chủ (nền hero, các bước, thẻ trụ cột, ảnh thành phố) – xem mục Nguồn ảnh
 │   └── js/
-│       ├── config.js     # ← CẤU HÌNH: email, Zalo liên hệ hiển thị cho khách
-│       ├── data.js       # Danh mục mã cổ phiếu, sàn, công ty chứng khoán
-│       └── app.js        # Logic phân tích, đọc file BCTC, kế hoạch, gọi API đăng ký/đăng nhập/quản trị
-├── api/                  # Vercel Serverless Functions (Node 20)
-│   ├── package.json      # @supabase/supabase-js, resend
-│   ├── _lib/             # Dùng chung: Supabase client, băm mật khẩu/mã, JWT phiên, gửi email
-│   ├── register.js       # POST – đăng ký khách hàng mới
-│   ├── login.js          # POST – đăng nhập
-│   ├── resend-code.js    # POST – gửi lại mã kích hoạt
-│   ├── me.js             # GET  – kiểm tra phiên đăng nhập hiện tại
-│   ├── logout.js         # POST – đăng xuất
-│   ├── delete-account.js # POST – khách tự xóa tài khoản (yêu cầu nhập mật khẩu)
-│   └── admin/            # login, logout, customers (danh sách), resend, export (CSV)
-├── supabase/
-│   ├── schema.sql        # Chạy trong Supabase SQL Editor để tạo bảng customers
-│   └── migration_giam_du_lieu.sql  # Chạy nếu bảng đã tồn tại từ schema.sql cũ, để xóa cột dữ liệu cá nhân không còn thu thập
+│       ├── data.js        # Danh mục mã cổ phiếu, sàn, công ty chứng khoán
+│       └── app.js         # Toàn bộ logic phân tích, đọc file BCTC, mô phỏng quản lý vốn, điều hướng
+├── api/                   # Vercel Serverless Functions (Node 20)
+│   ├── package.json       # Không có dependency ngoài (chỉ dùng module crypto có sẵn của Node)
+│   ├── _lib/              # Dùng chung: so khớp mã an toàn chống dò thời gian, ký/xác minh cookie phiên
+│   ├── unlock.js          # POST – kiểm tra mã truy cập, cấp cookie "access"
+│   └── lock.js            # POST – xóa cookie "access" (nút "Thoát")
 └── README.md
 ```
 
@@ -57,7 +50,7 @@ git push -u origin main
 
 1. Vào vercel.com → **Add New… → Project** → chọn repository `hanadola-stock-analyzer` → **Import**.
 2. **Framework Preset:** `Other`. Để trống **Build Command** và **Output Directory**.
-3. Bấm **Deploy**. Mỗi lần commit lên nhánh `main`, Vercel tự cập nhật website.
+3. Bấm **Deploy**. Mỗi lần commit lên nhánh `main`, Vercel tự cập nhật website (bao gồm cả `middleware.js`).
 
 ### Gắn tên miền riêng (ví dụ `stock.hanadola.com`)
 
@@ -65,52 +58,35 @@ git push -u origin main
 2. Tại nơi quản lý tên miền hanadola.com, thêm bản ghi **CNAME**: tên `stock`, giá trị theo đúng chỉ dẫn Vercel hiển thị (thường là `cname.vercel-dns.com`).
 3. Chờ vài phút để Vercel xác minh và cấp chứng chỉ HTTPS.
 
-## Hệ thống tài khoản (Supabase + Resend)
+## Khóa website bằng mã truy cập
 
-### 1. Tạo Supabase
+### Biến môi trường
 
-1. Vào [supabase.com](https://supabase.com) → **New project** (chọn vùng Singapore cho gần Việt Nam) → đặt mật khẩu database, chờ project khởi tạo.
-2. Vào **SQL Editor → New query**, dán toàn bộ nội dung file `supabase/schema.sql` trong repo này → **Run**. Lệnh này tạo bảng `customers` (chỉ thu thập họ tên, email, số điện thoại không bắt buộc, mật khẩu và mã kích hoạt đã băm – không thu thập ngày sinh, địa chỉ, tỉnh/thành hay thông tin tài khoản chứng khoán), bật Row Level Security và **không** tạo policy nào, nghĩa là chỉ server (dùng khóa service role bên dưới) đọc/ghi được, trình duyệt không thể truy cập trực tiếp.
-   - Nếu bảng `customers` đã được tạo từ trước bằng phiên bản `schema.sql` cũ (có thêm các cột ngày sinh, địa chỉ, tỉnh/thành, tài khoản chứng khoán), chạy thêm file `supabase/migration_giam_du_lieu.sql` để xóa các cột đó khỏi bảng hiện có.
-3. Vào **Project Settings → API**, lấy:
-   - **Project URL** → biến `SUPABASE_URL`.
-   - **service_role key** (mục *Project API keys*, không phải `anon` key) → biến `SUPABASE_SERVICE_ROLE_KEY`. Khóa này có toàn quyền trên database, **không** để lộ ra frontend hay commit lên Git – chỉ khai báo trong biến môi trường server.
-
-### 2. Tạo Resend và xác minh tên miền hanadola.com
-
-1. Vào [resend.com](https://resend.com) → đăng ký → **API Keys → Create API Key** → biến `RESEND_API_KEY`.
-2. Vào **Domains → Add Domain**, nhập `hanadola.com`. Resend hiển thị các bản ghi DNS (thường là 1 bản ghi **MX**, 1–2 bản ghi **TXT** cho SPF/DKIM).
-3. Tại nơi quản lý DNS của `hanadola.com`, thêm đúng các bản ghi đó → quay lại Resend bấm **Verify**. Có thể mất vài phút đến vài giờ để DNS lan truyền.
-4. Sau khi tên miền hiện **Verified**, đặt biến `MAIL_FROM` dạng `"HanaDollars <no-reply@hanadola.com>"` (địa chỉ gửi phải thuộc tên miền đã xác minh).
-5. Biến `ADMIN_NOTIFY_EMAIL`: email nội bộ (có thể là hộp thư thường, Gmail…) nhận thông báo mỗi khi có khách đăng ký mới.
-
-### 3. Khai báo biến môi trường trên Vercel
-
-Project trên Vercel → **Settings → Environment Variables**, thêm đủ các biến liệt kê trong `.env.example`:
+Project trên Vercel → **Settings → Environment Variables**, khai báo đủ 2 biến trong `.env.example`:
 
 | Biến | Ý nghĩa |
 |---|---|
-| `SUPABASE_URL` | Project URL của Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | Khóa service role của Supabase (bí mật) |
-| `RESEND_API_KEY` | API key của Resend |
-| `MAIL_FROM` | Địa chỉ gửi email, thuộc tên miền đã xác minh trên Resend |
-| `ADMIN_NOTIFY_EMAIL` | Email nội bộ nhận thông báo khách đăng ký mới |
-| `ADMIN_PASSWORD` | Mật khẩu đăng nhập trang Quản trị (`#quan-tri`) |
-| `SESSION_SECRET` | Chuỗi bí mật ngẫu nhiên, dài (≥32 ký tự) để ký phiên đăng nhập (JWT) |
-| `CODE_PEPPER` | Chuỗi bí mật trộn khi băm mã kích hoạt; đổi chuỗi này sẽ làm mọi mã đã cấp trước đó mất hiệu lực |
-| `SITE_URL` | `https://hanadola.com` (hoặc tên miền bạn dùng) – chèn vào email gửi khách |
+| `ACCESS_CODES` | Danh sách mã truy cập hợp lệ, cách nhau bằng dấu phẩy, ví dụ `hana-2026,ban-be-2026`. So khớp không phân biệt hoa/thường và bỏ khoảng trắng. |
+| `SESSION_SECRET` | Chuỗi bí mật ngẫu nhiên, dài (≥32 ký tự), dùng để ký cookie phiên truy cập. |
 
-Đặt **Node.js Version** của project (Vercel → Settings → General) là **20.x** để khớp với `engines` trong `api/package.json`. Sau khi khai báo đủ biến, **Redeploy** để Vercel áp dụng.
+Đặt **Node.js Version** của project (Vercel → Settings → General) là **20.x** để khớp với `engines` trong `api/package.json`. Sau khi khai báo đủ biến, **Redeploy** để Vercel áp dụng (cả Serverless Functions lẫn Edge Middleware đều đọc được 2 biến này).
 
-Đổi `ADMIN_PASSWORD` bất cứ lúc nào bằng cách sửa biến môi trường trên Vercel rồi redeploy – không cần sửa code.
+### Cấp, đổi hoặc thu hồi mã
 
-## Quy trình đăng ký / cấp mã (tự động)
+- **Cấp mã mới:** thêm vào danh sách `ACCESS_CODES` (cách nhau bằng dấu phẩy) → Redeploy. Gửi mã cho người cần dùng qua kênh bạn chọn (Telegram, Zalo, email…).
+- **Thu hồi một mã:** xóa mã đó khỏi `ACCESS_CODES` → Redeploy. `middleware.js` kiểm tra lại mã của mỗi cookie ở **mọi request**, nên người đang dùng mã đã xóa bị khóa ngay ở lần tải trang kế tiếp, không cần đợi cookie hết hạn.
+- **Khóa toàn bộ người dùng ngay lập tức:** đổi `SESSION_SECRET` sang chuỗi khác → Redeploy. Mọi cookie đã cấp trước đó sẽ không còn hợp lệ (chữ ký không khớp).
 
-1. Khách bấm **Đăng ký**, điền họ tên, email, số điện thoại (không bắt buộc) và đặt mật khẩu. Hệ thống lưu khách vào Supabase, tạo mã kích hoạt dạng `HD-xxxx-xxxx` và gửi email cho khách (qua Resend) kèm hướng dẫn; đồng thời gửi email thông báo tới `ADMIN_NOTIFY_EMAIL`.
-2. Khách bấm **Đăng nhập**, nhập email + mật khẩu + mã kích hoạt (chỉ cần ở lần đầu) để mở tab Phân tích và Mô phỏng quản lý vốn. Từ lần sau chỉ cần email + mật khẩu.
-3. Nếu khách không truy cập trong 90 ngày, lần đăng nhập tiếp theo cần nhập lại mã kích hoạt; khách có thể tự bấm **Gửi lại mã** ngay trên form đăng nhập.
-4. Vào **#quan-tri**, nhập `ADMIN_PASSWORD` để xem danh sách khách hàng, tìm kiếm, xem trạng thái (chờ kích hoạt / đang hoạt động / hết hạn do không hoạt động), gửi lại mã cho từng khách hoặc **Xuất CSV** toàn bộ danh sách.
-5. Khách có thể tự xóa tài khoản bất cứ lúc nào bằng nút **Xóa tài khoản** (cần nhập mật khẩu để xác nhận), hoặc xem chi tiết việc thu thập/lưu trữ dữ liệu tại trang **#chinh-sach-bao-mat**.
+### Cách hoạt động
+
+1. `middleware.js` (Edge Runtime) chạy trước mọi request, trừ `/api/unlock`, `/api/lock`, `/lock.html`, `/robots.txt`, `/favicon.svg`. Nếu cookie `access` không có, sai chữ ký, hết hạn, hoặc mã đã dùng để cấp cookie không còn trong `ACCESS_CODES` → chuyển hướng sang `/lock.html`. Nội dung thật (`index.html`, `assets/js/app.js`, ảnh…) không bao giờ được trả về cho người chưa mở khóa.
+2. Người dùng nhập mã ở `lock.html` → gọi `POST /api/unlock`. Mã nhập vào được băm và so khớp với từng mã trong `ACCESS_CODES` bằng `crypto.timingSafeEqual`, luôn so khớp hết toàn bộ danh sách (không dừng sớm) để chống dò mã qua thời gian phản hồi; sai mã còn phải đợi 1 giây trước khi nhận kết quả.
+3. Đúng mã → server ký cookie `access` (HttpOnly, Secure, SameSite=Lax, 30 ngày) chứa bản băm của mã đã dùng, rồi chuyển người dùng về trang chính.
+4. Nút **"Thoát"** trên thanh menu gọi `POST /api/lock` để xóa cookie, sau đó quay lại `/` và bị `middleware.js` đưa về `lock.html`.
+
+### Chặn công cụ tìm kiếm
+
+`robots.txt` (`Disallow: /`), thẻ `<meta name="robots" content="noindex,nofollow">` ở cả `index.html` và `lock.html`, và header `X-Robots-Tag: noindex, nofollow` (khai báo trong `vercel.json`, áp dụng cho mọi response) cùng đảm bảo công cụ tìm kiếm không thu thập và không hiển thị trang này.
 
 ## Nguồn ảnh
 
@@ -132,8 +108,8 @@ Project trên Vercel → **Settings → Environment Variables**, thêm đủ cá
 
 ## Lưu ý
 
-- Mật khẩu khách hàng được băm bằng `crypto.scrypt` (có salt ngẫu nhiên từng người); mã kích hoạt lưu dưới dạng băm SHA-256 trộn `CODE_PEPPER` – không ai, kể cả quản trị viên, đọc được mật khẩu hay mã gốc từ database.
-- `SUPABASE_SERVICE_ROLE_KEY` có toàn quyền trên database: chỉ dùng trong biến môi trường server (`/api`), tuyệt đối không đưa vào file JS phía trình duyệt.
-- Phiên đăng nhập (khách và quản trị) lưu trong cookie `HttpOnly, Secure, SameSite=Lax`, ký bằng `SESSION_SECRET` – JavaScript phía trình duyệt không đọc được.
+- Không có tài khoản, không có form đăng ký: công cụ không thu thập tên, email, số điện thoại hay bất kỳ dữ liệu cá nhân nào của người dùng.
+- Số liệu báo cáo tài chính người dùng nhập để phân tích chỉ lưu trên trình duyệt của chính họ (`localStorage`), không gửi lên máy chủ.
+- `SESSION_SECRET` là bí mật dùng để ký cookie phiên; không commit giá trị thật lên Git, chỉ khai báo trong biến môi trường server.
 - Thư viện đọc PDF, Word, Excel (pdf.js, mammoth, SheetJS) và phông chữ tải từ CDN, nên người dùng cần có kết nối mạng.
 - Kết quả phân tích chỉ mang tính tham khảo, không phải lời khuyên đầu tư.

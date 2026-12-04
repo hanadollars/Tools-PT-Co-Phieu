@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="HanaDollars Stock Analyzer – công cụ tính toán chỉ số tài chính và mô phỏng định giá từ báo cáo tài chính bạn tải lên, dành cho mục đích học tập và tự nghiên cứu cổ phiếu Việt Nam.">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#002e27">
 <meta property="og:title" content="HanaDollars Stock Analyzer">
 <meta property="og:description" content="Đọc báo cáo tài chính nhanh hơn, hiểu doanh nghiệp rõ hơn – công cụ tính toán, không phải lời khuyên đầu tư.">
@@ -19,11 +20,11 @@
   <a class="logo" href="#trang-chu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#e6f5c8"/><path d="M6 21l6-7 4 4 8-9" stroke="#00463c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>HanaDollars <span style="font-weight:600;color:#e6f5c8">Stock</span></a>
   <nav class="tabs" aria-label="Chức năng">
     <a href="#trang-chu">Trang chủ</a><a href="#demo">Demo</a>
-    <a href="#phan-tich"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Phân tích</a>
-    <a href="#ke-hoach"><svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 016 0v1h1v6H2V5zm1.5 0h3V4a1.5 1.5 0 00-3 0z" fill="currentColor"/></svg>Mô phỏng quản lý vốn</a>
-    <a href="#kien-thuc">Kiến thức</a><a href="#quan-tri" id="nav-admin" hidden>Quản trị</a>
+    <a href="#phan-tich">Phân tích</a>
+    <a href="#ke-hoach">Mô phỏng quản lý vốn</a>
+    <a href="#kien-thuc">Kiến thức</a>
   </nav>
-  <div class="auth" id="auth"></div>
+  <div class="auth"><button id="b-lock">Thoát</button></div>
 </div></header>
 
 <main>
@@ -35,7 +36,7 @@
       <p class="hx-kick-sm">Công cụ phân tích cổ phiếu cho nhà đầu tư Việt Nam</p>
       <h1>Đọc báo cáo tài chính nhanh hơn, <em>hiểu doanh nghiệp rõ hơn</em></h1>
       <p class="hx-sub">Công cụ tính toán chỉ số tài chính và mô phỏng định giá từ báo cáo tài chính bạn tải lên – dành cho mục đích học tập và tự nghiên cứu.</p>
-      <div class="hx-cta"><button class="hx-btn" data-open="reg">Đăng ký dùng ngay</button><a class="hx-btn ghost" href="#demo">Xem báo cáo mẫu</a></div>
+      <div class="hx-cta"><a class="hx-btn" href="#phan-tich">Phân tích cổ phiếu ngay</a><a class="hx-btn ghost" href="#demo">Xem báo cáo mẫu</a></div>
       <div class="hx-badges"><span>Không cần biết đọc BCTC</span><span>4 phương pháp định giá</span><span>Cổ phiếu HOSE, HNX, UPCoM</span></div>
     </div>
     <a class="hx-more" href="#trang-chu" data-jump="hx-black">Khám phá<span>↓</span></a>
@@ -90,22 +91,20 @@
       <details><summary>Tôi lấy báo cáo tài chính ở đâu?</summary><p>Trên website quan hệ cổ đông của doanh nghiệp, hoặc CafeF, Vietstock. Nên dùng BCTC năm đã kiểm toán, bản hợp nhất.</p></details>
       <details><summary>Có phân tích được ngân hàng, bảo hiểm không?</summary><p>Phiên bản hiện tại tối ưu cho doanh nghiệp sản xuất, thương mại, dịch vụ, bất động sản. Ngân hàng, bảo hiểm có cấu trúc báo cáo khác nên một số chỉ số không áp dụng.</p></details>
       <details><summary>Kết quả có phải lời khuyên đầu tư?</summary><p>Không. Đây là công cụ tính toán dựa trên số liệu bạn cung cấp; quyết định cuối cùng là của bạn.</p></details></div>
-    <div class="hx-cell" style="display:flex;flex-direction:column;justify-content:center"><p class="hx-label">Bắt đầu</p><h3>Phân tích mã cổ phiếu của bạn ngay hôm nay</h3><p>Đăng ký thông tin, nhận mã kích hoạt từ HanaDollars và mở khóa tab Phân tích cùng Mô phỏng quản lý vốn.</p><div class="hx-cta"><button class="hx-btn" style="background:#0b0d0f;color:#fff" data-open="reg">Đăng ký ngay</button><a class="hx-btn" style="border:1px solid #0b0d0f" href="#demo">Xem demo</a></div></div>
+    <div class="hx-cell" style="display:flex;flex-direction:column;justify-content:center"><p class="hx-label">Bắt đầu</p><h3>Phân tích mã cổ phiếu của bạn ngay hôm nay</h3><p>Chọn mã, tải báo cáo tài chính và xem ngay chỉ số sức khỏe doanh nghiệp cùng giá trị ước tính.</p><div class="hx-cta"><a class="hx-btn" style="background:#0b0d0f;color:#fff" href="#phan-tich">Phân tích ngay</a><a class="hx-btn" style="border:1px solid #0b0d0f" href="#demo">Xem demo</a></div></div>
   </div></section>
-  <footer class="hx-foot"><div class="in"><div><a href="https://hanadola.com">HanaDollars</a><a href="#kien-thuc">Kiến thức</a><a href="#chinh-sach-bao-mat">Chính sách bảo mật</a><a href="#quan-tri">Quản trị</a></div><span>© 2026 · HanaDollars không phải công ty chứng khoán và không cung cấp dịch vụ tư vấn đầu tư chứng khoán. Kết quả là phép tính tự động từ số liệu do người dùng cung cấp, chỉ phục vụ học tập và tham khảo, không phải khuyến nghị mua, bán hay nắm giữ bất kỳ chứng khoán nào. Người dùng tự chịu trách nhiệm với quyết định đầu tư của mình.</span></div></footer>
+  <footer class="hx-foot"><div class="in"><div><a href="https://hanadola.com">HanaDollars</a><a href="#kien-thuc">Kiến thức</a></div><span>© 2026 · HanaDollars không phải công ty chứng khoán và không cung cấp dịch vụ tư vấn đầu tư chứng khoán. Kết quả là phép tính tự động từ số liệu do người dùng cung cấp, chỉ phục vụ học tập và tham khảo, không phải khuyến nghị mua, bán hay nắm giữ bất kỳ chứng khoán nào. Người dùng tự chịu trách nhiệm với quyết định đầu tư của mình.</span></div></footer>
 </section>
 
 
 <!-- DEMO -->
 <section data-view="demo">
-  <div class="demobar"><div class="wrap"><span><b>Báo cáo demo</b> · Doanh nghiệp giả lập DEMO và các đối thủ DEMO-A, DEMO-B, DEMO-C. Số liệu minh họa, không phải mã thật.</span><button class="pri" data-open="reg" style="background:#002e27;color:#fff">Phân tích mã thật</button></div></div>
+  <div class="demobar"><div class="wrap"><span><b>Báo cáo demo</b> · Doanh nghiệp giả lập DEMO và các đối thủ DEMO-A, DEMO-B, DEMO-C. Số liệu minh họa, không phải mã thật.</span><a class="btn pri" href="#phan-tich" style="background:#002e27;color:#fff">Phân tích mã thật</a></div></div>
   <div id="rep-demo"></div>
 </section>
 
 <!-- PHÂN TÍCH -->
 <section data-view="phan-tich">
-  <div class="gate"></div>
-  <div class="unl" hidden>
   <div class="band"><div class="wrap">
     <h2>Phân tích cổ phiếu</h2>
     <p class="lead">Chọn mã, tải báo cáo tài chính và nhập giá hiện tại. Đơn vị: <b>tỷ đồng</b>; số cổ phiếu: <b>triệu CP</b>; giá: <b>đồng</b>. Dữ liệu được lưu trên trình duyệt này.</p>
@@ -138,13 +137,10 @@
     <details open><summary>Đối thủ cùng ngành để so sánh</summary><div class="scroll"><table class="ptab" id="ptab"></table></div><p class="hint">Lấy P/E, P/B, ROE, biên lợi nhuận… của đối thủ từ CafeF, Vietstock hoặc báo cáo của công ty chứng khoán.</p></details>
   </div></div>
   <div id="rep-tool"></div>
-  </div>
 </section>
 
 <!-- KẾ HOẠCH -->
 <section data-view="ke-hoach">
-  <div class="gate"></div>
-  <div class="unl" hidden>
   <div class="band"><div class="wrap">
     <h2 id="pl-title">Mô phỏng quản lý vốn</h2>
     <p class="lead">Đây là bảng tính mô phỏng dựa trên giá trị ước tính từ tab Phân tích và các thông số bạn tự nhập; không phải khuyến nghị mua, bán hay nắm giữ, bạn tự chịu trách nhiệm với quyết định của mình. Bạn có thể sửa từng thông số.</p>
@@ -164,7 +160,6 @@
     <div class="btns"><button id="p-sync" class="pri">Lấy lại từ kết quả phân tích</button></div>
   </div></div>
   <div id="plan-out"></div>
-  </div>
 </section>
 
 <!-- KIẾN THỨC -->
@@ -197,35 +192,11 @@
     <p class="hint">Địa chỉ trụ sở chính theo đơn vị hành chính mới; liên hệ trực tiếp công ty để được hỗ trợ mở tài khoản.</p>
   </div></div>
 </section>
-
-<!-- QUẢN TRỊ -->
-<section data-view="quan-tri"><div class="band"><div class="wrap" id="admin"></div></div></section>
-
-<!-- CHÍNH SÁCH BẢO MẬT -->
-<section data-view="chinh-sach-bao-mat">
-  <div class="band"><div class="wrap">
-    <h2>Chính sách bảo mật</h2>
-    <p class="lead">HanaDollars tôn trọng quyền riêng tư của bạn. Trang này giải thích dữ liệu nào được thu thập khi đăng ký sử dụng công cụ, vì mục đích gì, lưu trữ ở đâu, trong bao lâu và quyền của bạn với dữ liệu đó.</p>
-    <h3 class="ktitle">Dữ liệu thu thập</h3>
-    <p>Khi đăng ký, chúng tôi thu thập: họ tên, địa chỉ email, số điện thoại (nếu bạn cung cấp), mật khẩu và mã kích hoạt (cả hai chỉ lưu dưới dạng băm, không lưu dạng chữ gốc), cùng thời điểm bạn hoạt động gần nhất trên công cụ. Số liệu báo cáo tài chính bạn nhập để phân tích chỉ lưu trên trình duyệt của chính bạn, không gửi lên máy chủ của HanaDollars.</p>
-    <h3 class="ktitle">Mục đích sử dụng</h3>
-    <p>Dữ liệu trên được dùng để: tạo và xác thực tài khoản của bạn, gửi mã kích hoạt và các email liên quan đến tài khoản, và xác định tài khoản hợp lệ để mở khóa tab Phân tích cùng Mô phỏng quản lý vốn. HanaDollars không bán, không chia sẻ dữ liệu này cho bên thứ ba ngoài các nhà cung cấp hạ tầng nêu dưới đây, và không dùng cho mục đích quảng cáo.</p>
-    <h3 class="ktitle">Nơi lưu trữ</h3>
-    <p>Dữ liệu tài khoản lưu trên <b>Supabase</b> (máy chủ đặt tại Singapore). Email được gửi qua dịch vụ <b>Resend</b>. Đây là hai nhà cung cấp hạ tầng kỹ thuật phục vụ việc vận hành công cụ; HanaDollars không chia sẻ dữ liệu của bạn cho bên thứ ba nào khác ngoài hai dịch vụ này.</p>
-    <h3 class="ktitle">Thời gian lưu trữ</h3>
-    <p>Dữ liệu được lưu trong suốt thời gian tài khoản còn tồn tại. Bạn có thể yêu cầu xóa bất cứ lúc nào; dữ liệu sẽ bị xóa vĩnh viễn khỏi hệ thống ngay sau khi xác nhận.</p>
-    <h3 class="ktitle">Quyền của bạn</h3>
-    <p>Bạn có quyền xem lại và yêu cầu chỉnh sửa thông tin đã cung cấp, và tự xóa tài khoản bất cứ lúc nào bằng nút <b>“Xóa tài khoản”</b> ở góc trên bên phải sau khi đăng nhập (yêu cầu nhập mật khẩu để xác nhận). Bạn cũng có thể liên hệ trực tiếp với HanaDollars để được hỗ trợ các yêu cầu này.</p>
-    <p class="hint">Chính sách này có thể được cập nhật theo thời gian; phiên bản mới nhất luôn hiển thị tại trang này.</p>
-  </div></div>
-</section>
 </main>
 
-<footer class="band"><div class="wrap">© HanaDollars · HanaDollars không phải công ty chứng khoán và không cung cấp dịch vụ tư vấn đầu tư chứng khoán. Kết quả là phép tính tự động từ số liệu do người dùng cung cấp, chỉ phục vụ học tập và tham khảo, không phải khuyến nghị mua, bán hay nắm giữ bất kỳ chứng khoán nào. Người dùng tự chịu trách nhiệm với quyết định đầu tư của mình. · <a href="#chinh-sach-bao-mat">Chính sách bảo mật</a> · <a href="#quan-tri">Quản trị</a></div></footer>
+<footer class="band"><div class="wrap">© HanaDollars · HanaDollars không phải công ty chứng khoán và không cung cấp dịch vụ tư vấn đầu tư chứng khoán. Kết quả là phép tính tự động từ số liệu do người dùng cung cấp, chỉ phục vụ học tập và tham khảo, không phải khuyến nghị mua, bán hay nắm giữ bất kỳ chứng khoán nào. Người dùng tự chịu trách nhiệm với quyết định đầu tư của mình.</div></footer>
 
-<div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><button class="x" id="m-x" aria-label="Đóng">Đóng</button><div id="m-body"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/js/config.js"></script>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>

@@ -1,9 +1,5 @@
 {
   "name": "hanadollars-stock-analyzer-api",
   "private": true,
-  "engines": { "node": "20.x" },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.45.4",
-    "resend": "^4.0.1"
-  }
+  "engines": { "node": "20.x" }
 }
